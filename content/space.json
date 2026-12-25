@@ -14,6 +14,18 @@
       }
     },
     {
+      "id": "kitchen",
+      "title": "Kitchen",
+      "published": true,
+      "thumbnail": "",
+      "media": [],
+      "body": "",
+      "link": {
+        "label": "Visit Kitchen",
+        "href": "/space/kitchen"
+      }
+    },
+    {
       "id": "reflection-hall",
       "title": "Reflection Hall",
       "published": true,

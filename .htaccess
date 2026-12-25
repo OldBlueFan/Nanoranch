@@ -1,0 +1,15 @@
+# nanoranch.org — site-level rules.
+#
+# Kitchen's one address is https://nanoranch.org/space/kitchen (no trailing
+# slash). Its code lives in space/kitchen-app/. No folder named space/kitchen
+# may exist, or Apache would redirect the canonical address to add a slash.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Aliases: one permanent hop to the canonical address, query string kept.
+    RewriteRule ^kitchen/?$ https://nanoranch.org/space/kitchen [R=301,L]
+    RewriteRule ^space/kitchen/$ https://nanoranch.org/space/kitchen [R=301,L]
+
+    # Everything under the canonical address is answered by the front controller.
+    RewriteRule ^space/kitchen(/.*)?$ space/kitchen-app/index.php [L]
+</IfModule>

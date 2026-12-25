@@ -1,0 +1,13 @@
+# Kitchen code folder. Visitors never browse here: the site's root .htaccess
+# rewrites /space/kitchen... to index.php. Only /assets is served directly.
+Options -Indexes
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(lib|tools|tests)(/|$) - [F,L]
+    RewriteRule ^dev-router\.php$ - [F,L]
+</IfModule>
+<FilesMatch "\.(py|md|json|sqlite|sh)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+</FilesMatch>
