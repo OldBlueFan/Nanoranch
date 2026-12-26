@@ -21,6 +21,9 @@ Medford, Cambridge & Boston, August 12–14, 2026. Lives at
 
 ## The access gate
 
+**Once the shared nanoranch sign-in is on, this section and `allowed_emails`
+no longer apply.** Access is managed at `/account/people.php`; see `lib/README.md`.
+
 1. A visitor enters their email. If it's on the whitelist, a 6-digit code is
    emailed from `noreply@nanoranch.org` (valid 10 minutes, 5 attempts).
 2. On success they get a signed, HttpOnly cookie good for **30 days** on that

@@ -171,6 +171,7 @@ if (preg_match('#^/o/(\d+)$#', $path, $m)) {
 if ($path === '/signin') {
     header('X-Robots-Tag: noindex'); header('Cache-Control: no-store');
     if ($me) redirect(url('/vault'));
+    if (nr_auth_on()) redirect(nr_signin_url(url('/vault')));
     $state = 'email'; $msg = ''; $ok = true; $email = '';
     if ($method === 'POST') {
         $email = (string) ($_POST['email'] ?? '');
@@ -199,6 +200,7 @@ if ($path === '/favorite' && $method === 'POST') {
     redirect(str_starts_with($back, BASE) && !str_contains($back, "\n") ? $back : url('/vault/' . rawurlencode($id)), 303);
 }
 
+if (str_starts_with($path, '/export') && $steward && nr_auth_on() && !nr_confirmed()) redirect(nr_signin_url(url('/export'), true));
 if (preg_match('#^/export/([A-Za-z0-9._-]+\.zip)$#', $path, $m)) {
     if (!$steward) not_found();
     $file = safe_path(KITCHEN_PRIVATE . '/export', $m[1]);
@@ -248,7 +250,7 @@ if (preg_match('#^/gallery/([A-Za-z0-9_-]{1,80})$#', $path, $m)) {
 // Everything below is the Vault.
 if ($path === '/vault' || str_starts_with($path, '/vault/')) {
     header('X-Robots-Tag: noindex'); header('Cache-Control: private, no-store');
-    if (!$me) { if ($method === 'GET') redirect(url('/signin')); not_found(); }
+    if (!$me) { if ($method === 'GET') redirect(nr_auth_on() ? nr_signin_url($uriPath) : url('/signin')); not_found(); }
 
     if (preg_match('#^/vault/([A-Za-z0-9_-]{1,80})$#', $path, $m)) {
         $s = q1('SELECT * FROM sources WHERE id = ?', [$m[1]]);

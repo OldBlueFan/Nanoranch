@@ -8,7 +8,7 @@ python3 "$APP/tests/make_fixture.py" "$T/Kitchen" >/dev/null || exit 1
 for c in hash validate db media; do python3 "$APP/tools/import_archive.py" --archive "$T/Kitchen" --out "$P" $c >/dev/null || exit 1; done
 ln -s "$T/Kitchen" "$P/archive"; mkdir "$P/export"; printf 'PK-fake' > "$P/export/Kitchen-01.zip"
 cat > "$P/config.php" <<'PHP'
-<?php return ['members' => [
+<?php return ['reply_floor_seconds' => 0, 'members' => [
   'steward@example.test' => ['name' => 'Steward', 'role' => 'steward'],
   'member@example.test'  => ['name' => 'Member',  'role' => 'member'],
 ]];

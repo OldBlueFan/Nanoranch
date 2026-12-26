@@ -7,6 +7,8 @@
  */
 declare(strict_types=1);
 
+require_once dirname(__DIR__, 3) . '/lib/auth.php';     // once the shared sign-in is on, it decides who is a member
+
 const GATE_COOKIE = 'kitchen_access';
 
 function gate_config(): array
@@ -18,6 +20,7 @@ function gate_config(): array
             'members' => [], 'mail_from' => 'kitchen@nanoranch.org', 'mail_from_name' => 'Kitchen',
             'contact' => '', 'session_days' => 30, 'code_ttl_minutes' => 10, 'max_attempts' => 5,
             'resend_seconds' => 60, 'max_codes_per_day' => 12, 'max_ip_per_day' => 60,
+            'reply_floor_seconds' => 3,
         ];
         $m = [];
         foreach ($c['members'] as $email => $info) {
@@ -41,7 +44,11 @@ function gate_secret(): string
 }
 
 function gate_norm(string $email): string { return strtolower(trim($email)); }
-function gate_member(string $email): ?array { return gate_config()['members'][gate_norm($email)] ?? null; }
+function gate_member(string $email): ?array
+{
+    if (nr_auth_on()) return ($role = nr_role('kitchen', $email)) ? ['name' => '', 'role' => $role] : null;
+    return gate_config()['members'][gate_norm($email)] ?? null;
+}
 function gate_sign(string $payload): string { return hash_hmac('sha256', $payload, gate_secret()); }
 function gate_secure(): bool { return !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off'; }
 
@@ -62,6 +69,7 @@ function gate_issue_session(string $email): void
 /** The signed-in member's email, or null. A removed member stops working at once. */
 function gate_session_email(): ?string
 {
+    if (nr_auth_on()) return nr_role('kitchen') ? nr_user()['email'] : null;
     $raw = $_COOKIE[GATE_COOKIE] ?? '';
     if (!is_string($raw) || substr_count($raw, '.') !== 2) return null;
     [$hex, $expires, $sig] = explode('.', $raw);
@@ -74,6 +82,7 @@ function gate_session_email(): ?string
 
 function gate_sign_out(): void
 {
+    if (nr_auth_on()) { nr_sign_out(); return; }
     setcookie(GATE_COOKIE, '', gate_cookie_opts(time() - 3600));
     unset($_COOKIE[GATE_COOKIE]);
 }
@@ -104,6 +113,16 @@ function gate_store_write(string $file, array $data): void
  */
 function gate_request_code(string $email): array
 {
+    // Sending takes a moment. Every reply waits the same minimum, so the wait
+    // does not reveal who is a member either.
+    $until = microtime(true) + (float) gate_config()['reply_floor_seconds'];
+    $result = gate_request_code_now($email);
+    if ($result[0]) usleep((int) max(0, ($until - microtime(true)) * 1e6));
+    return $result;
+}
+
+function gate_request_code_now(string $email): array
+{
     $cfg = gate_config();
     $email = gate_norm($email);
     if (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
@@ -117,7 +136,7 @@ function gate_request_code(string $email): array
     }
     gate_store_write($ipFile, ['count' => ($ipData['count'] ?? 0) + 1]);
     $same = [true, 'code', 'If that address is on the member list, a six-digit code is on its way. It’s good for '
-        . $cfg['code_ttl_minutes'] . ' minutes.'];
+        . $cfg['code_ttl_minutes'] . ' minutes. If nothing arrives in a couple of minutes, ask again.'];
     if (!gate_member($email)) return $same;
     $file = gate_store_path('code', $email);
     $data = gate_store_read($file);
@@ -131,7 +150,11 @@ function gate_request_code(string $email): array
         'attempts' => 0, 'last_sent' => $now, 'day' => $now,
         'sent_today' => ($sameDay ? ($data['sent_today'] ?? 0) : 0) + 1,
     ]);
-    gate_send_code_email($email, $code);
+    if (!gate_send_code_email($email, $code)) {          // let them ask again straight away
+        $failed = gate_store_read($file);
+        $failed['last_sent'] = 0;
+        gate_store_write($file, $failed);
+    }
     return $same;
 }
 
@@ -142,15 +165,12 @@ function gate_send_code_email(string $email, string $code): bool
     $body = "Your sign-in code for Kitchen at nanoranch:\n\n    {$code}\n\n"
         . "Enter it on the page where you asked for it. It expires in {$cfg['code_ttl_minutes']} minutes.\n\n"
         . "If you didn’t ask for this, you can ignore this email.\n";
-    $headers = 'From: ' . $cfg['mail_from_name'] . ' <' . $cfg['mail_from'] . ">\r\n"
-        . ($cfg['contact'] !== '' ? 'Reply-To: ' . $cfg['contact'] . "\r\n" : '')
-        . "Content-Type: text/plain; charset=UTF-8\r\n";
-    if (PHP_SAPI === 'cli-server' || PHP_SAPI === 'cli') {   // local preview and tests: no mail server
+    if ((PHP_SAPI === 'cli-server' || PHP_SAPI === 'cli') && !getenv('NANORANCH_MAIL_LIVE')) {   // local preview and tests: no mail server
         error_log("[kitchen] sign-in code for {$email}: {$code}");
         if (getenv('KITCHEN_TEST_CODE_FILE')) file_put_contents(getenv('KITCHEN_TEST_CODE_FILE'), $code);
         return true;
     }
-    return @mail($email, $subject, $body, $headers, '-f' . $cfg['mail_from']);
+    return nr_send_mail($email, $subject, $body, ['from_name' => $cfg['mail_from_name'], 'reply_to' => $cfg['contact'], 'legacy_from' => $cfg['mail_from']]);
 }
 
 /** Code step. Returns [ok, state('done'|'code'|'email'), message]. */

@@ -15,6 +15,7 @@ content/            soil.json / space.json / soul.json — each section's intro 
 media/              Uploaded photos/video (CMS converts photos to WebP, max 2000px)
 admin/              Sveltia CMS at /admin/ (config.yml, pinned script + SRI hash) — see admin/README.md
 api/message.php    Direct-message endpoint (email + Pushover, Turnstile, rate limits); secrets in ~/nanoranch-private/ on Dreamhost, never in git — see api/README.md
+lib/ + account/     Shared sign-in and email for every private area. Read lib/README.md before adding one; never write a second gate or call mail()
 assets/             labradorite.svg (animated horizon stone), navstone.svg (nav iridescence), grass.svg — from the handoff, used as-is
 seed/               Reference/archived content (Being Lori memorial page)
 memory/             Linked assets from the previous site (kept for inbound links)

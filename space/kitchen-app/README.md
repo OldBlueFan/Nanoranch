@@ -9,6 +9,9 @@ This folder is the code only. It is not an address: the site's root
 `/kitchen` and `/space/kitchen/` to the canonical address. Nothing may be
 created at `space/kitchen/`, or Apache will add a trailing slash to it.
 
+**People and access** are managed at `/account/people.php` once the shared
+sign-in is on (see `lib/README.md`). `members` in `config.php` is then ignored.
+
 ## Where things live
 
 | What | Where | In git? |

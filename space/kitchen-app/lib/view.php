@@ -57,6 +57,7 @@ function view_page(string $title, string $main, array $o = []): void
       <?php if ($c['email']): ?>
         <a href="<?= url('/vault') ?>">Vault</a>
         <a href="<?= url('/vault', ['fav' => 1]) ?>">Favorites</a>
+        <?php if (nr_auth_on()): ?><a href="/account/">Account</a><?php endif; ?>
         <form method="post" action="<?= url('/signout') ?>"><?= csrf_field() ?><button class="k-link" type="submit">Sign out</button></form>
       <?php else: ?>
         <a href="<?= url('/signin') ?>">Sign in</a>

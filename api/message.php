@@ -12,6 +12,8 @@
 
 declare(strict_types=1);
 
+require_once dirname(__DIR__) . '/lib/mailer.php';
+
 header('Content-Type: application/json; charset=UTF-8');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
@@ -234,17 +236,9 @@ if ($cfg['email_to'] !== '') {
              . ($name !== '' ? "Name: {$name}\n" : '')
              . "Card: {$link}\n\n"
              . "— sent from the message form on nanoranch.org\n";
-    $headers = 'From: nanoranch <' . one_line($cfg['email_from']) . ">\r\n"
-             . "MIME-Version: 1.0\r\n"
-             . "Content-Type: text/plain; charset=UTF-8\r\n"
-             . "Content-Transfer-Encoding: 8bit\r\n";
-    $sent = @mail(
-        one_line($cfg['email_to']),
-        '=?UTF-8?B?' . base64_encode($subject) . '?=',
-        $body,
-        $headers,
-        '-f' . one_line($cfg['email_from'])
-    ) || $sent;
+    $sent = nr_send_mail(one_line($cfg['email_to']), $subject, $body, [
+        'from_name' => 'nanoranch', 'legacy_from' => one_line($cfg['email_from']),
+    ]);
 }
 
 if ($cfg['pushover_token'] !== '' && $cfg['pushover_user'] !== '') {

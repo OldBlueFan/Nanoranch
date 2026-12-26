@@ -9,6 +9,8 @@
  * any time without signing anyone out.
  */
 
+require_once dirname(__DIR__, 3) . '/lib/auth.php';     // once the shared sign-in is on, it decides who gets in
+
 const GATE_COOKIE = 'bb_access';
 
 function gate_root(): string
@@ -87,6 +89,9 @@ function gate_issue_session(string $email): void
 /** Returns the signed-in email, or null. */
 function gate_session_email(): ?string
 {
+    if (nr_auth_on()) {
+        return nr_role('boston') ? nr_user()['email'] : null;
+    }
     $raw = $_COOKIE[GATE_COOKIE] ?? '';
     if (!is_string($raw) || substr_count($raw, '.') !== 2) {
         return null;
@@ -108,6 +113,10 @@ function gate_session_email(): ?string
 
 function gate_sign_out(): void
 {
+    if (nr_auth_on()) {
+        nr_sign_out();
+        return;
+    }
     setcookie(GATE_COOKIE, '', [
         'expires'  => time() - 3600,
         'path'     => gate_cookie_path(),
@@ -196,7 +205,12 @@ function gate_request_code(string $email): array
         'sent_today' => ($sameDay ? ($data['sent_today'] ?? 0) : 0) + 1,
     ]);
 
-    gate_send_code_email($email, $code);
+    if (!gate_send_code_email($email, $code)) {
+        $failed = gate_store_read($file);
+        $failed['last_sent'] = 0;                        // let them ask again straight away
+        gate_store_write($file, $failed);
+        return [false, 'email', 'The code couldn’t be sent just now. Please try again in a minute.'];
+    }
 
     return [true, 'code',
         'Check your email — a 6-digit code is on its way to ' . htmlspecialchars($email, ENT_QUOTES) . '. '
@@ -214,17 +228,15 @@ function gate_send_code_email(string $email, string $code): bool
              . "The code expires in {$minutes} minutes.\n\n"
              . "If you didn’t request this, you can ignore this email.\n\n"
              . "— Boston Begins · a family field guide\n";
-    $headers = 'From: ' . $cfg['mail_from_name'] . ' <' . $cfg['mail_from'] . ">\r\n"
-             . 'Reply-To: ' . $cfg['contact'] . "\r\n"
-             . "Content-Type: text/plain; charset=UTF-8\r\n";
-
     // Local preview (php -S): mail() rarely delivers, so echo the code to the
     // server console instead. Never happens under Apache in production.
-    if (PHP_SAPI === 'cli-server') {
+    if (PHP_SAPI === 'cli-server' && !getenv('NANORANCH_MAIL_LIVE')) {
         error_log("[boston-begins] access code for {$email}: {$code}");
         return true;
     }
-    return @mail($email, $subject, $body, $headers, '-f' . $cfg['mail_from']);
+    return nr_send_mail($email, $subject, $body, [
+        'from_name' => $cfg['mail_from_name'], 'reply_to' => $cfg['contact'], 'legacy_from' => $cfg['mail_from'],
+    ]);
 }
 
 // ── Verifying a code ────────────────────────────────────────────────────────

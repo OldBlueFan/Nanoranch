@@ -33,6 +33,9 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && gate_origin_ok()) {
         header('Location: ' . strtok($_SERVER['REQUEST_URI'], '?'));
         exit;
     }
+    if (nr_auth_on()) {
+        $action = ''; // signing in happens at /account/
+    }
     if ($action === 'email') {
         [$loginOk, $loginState, $loginMessage] = gate_request_code($loginEmail);
     } elseif ($action === 'code') {
@@ -60,6 +63,10 @@ header('X-Content-Type-Options: nosniff');
 header('Cache-Control: private, no-store');
 
 if ($user === null) {
+    if (nr_auth_on()) {
+        header('Location: ' . nr_signin_url('/space/boston/'));
+        exit;
+    }
     bb_render_login($loginState, $loginMessage, $loginOk, $loginEmail);
     exit;
 }
