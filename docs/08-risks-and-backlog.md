@@ -24,7 +24,7 @@ Impact and likelihood are plain judgments, not measurements.
 | R14 | This handbook drifts from reality | Medium | Medium | Rule: same commit as the change; yearly review | | Whoever makes a change |
 | R15 | Unknowns: where the domain is registered and DNS is edited; how the host's publish hook works; whether `seed/`, `hero-spike/` and `memory/` are still needed | Low | | Marked unverified where they appear | Record in the Kit; inspect the hook; decide on the folders | Owner; builder |
 | R16 | The website serves source code nobody needs, including the `seed/` server code and `CLAUDE.md`. It is public on GitHub anyway and holds no known secrets | Low | Certain | `docs/` and `lib/` are blocked | Block or remove the rest: step 5 in `10-pick-up-here.md` | Builder |
-| R17 | No alerts or routine security checks are confirmed to be running | Medium | Medium | Automated tests, run by hand | The four-layer programme in `10-pick-up-here.md` | Owner; builder |
+| R17 | No routine security checks are running yet | Medium | Medium | GitHub alerts and push protection, on since 2026-12-27; automated tests, run by hand | The four-layer programme in `10-pick-up-here.md` | Owner; builder |
 
 ## Open actions
 
@@ -32,7 +32,7 @@ For the order to do these in, see `10-pick-up-here.md`.
 
 | # | Action | Who | Status |
 |---|---|---|---|
-| 1 | Commit and push this handbook | Owner | Open |
+| 1 | Commit and push this handbook | Owner | Done 2026-12-27 |
 | 2 | Fill in the Continuity Kit; store it in a shared vault and on paper | Owner | Started 2026-12-26; the family's password manager will hold it |
 | 3 | Ask the two successors; then raise them from member to Admin and Kitchen steward | Owner | On hold by the owner's choice (2026-12-26): he will talk with them first |
 | 4 | Each successor: practice run and own copy of the archive | Successors | Open |

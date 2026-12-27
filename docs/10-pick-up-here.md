@@ -9,11 +9,12 @@ stop the site running.
 | Area | State on December 27, 2026 |
 |---|---|
 | Kitchen, shared sign-in, signed email | Live. `main` was at commit `fa8bdac` |
-| This handbook | Written; on the owner's Mac, **not yet committed** |
+| This handbook | Published December 27, commit `773d000` |
 | Backup of people and favorites | First manual copy made December 26, on the Mac |
 | Continuity Kit | Started; to be kept in the family's password manager |
 | Successors | Added as ordinary members of Kitchen and Boston Begins on December 26. Admin and steward roles are on hold until the owner has talked with them |
-| Automated checks, GitHub alerts, security sweeps | None confirmed on; none scheduled |
+| GitHub alerts | On, confirmed by the owner December 27: dependency graph, Dependabot alerts, secret scanning, push protection |
+| Automated site check, security sweeps | None scheduled |
 
 ## While working on content and design
 
@@ -43,8 +44,8 @@ stop the site running.
 
 | Step | What | Who | Time | Done when |
 |---|---|---|---|---|
-| 1 | Commit and push the handbook | You | 2 min | `docs/` is visible on GitHub |
-| 2 | Turn on GitHub's free protections (Layer 1 below) | You | 10 min | Alerts are on; first results reviewed |
+| 1 | Commit and push the handbook | You | 2 min | **Done** December 27 |
+| 2 | Finish GitHub's free protections (Layer 1 below) | You | 5 min | Alerts are on (**done** December 27). Still to do: the rule for `main`, and a review of the first alerts |
 | 3 | Check the SPF record lists Proton only (R9) | You | 1 min | `dig +short TXT nanoranch.org` matches `05-operations.md` |
 | 4 | Send one message through a home-page card (R8) | You | 2 min | The email arrives |
 | 5 | Stop serving source code nobody needs: `seed/`, `hero-spike/`, `CLAUDE.md` and other `.md` files (R16) | Assistant builds, you publish | | Those addresses are refused and the site still works |
