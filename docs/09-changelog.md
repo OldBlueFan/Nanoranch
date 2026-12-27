@@ -1,0 +1,16 @@
+# 9. Changelog
+
+Append-only. What reached the live site, and notable operational events.
+
+| Date | What | Commit | Notes |
+|---|---|---|---|
+| 2026-10-18 | Automatic deploy from GitHub to DreamHost | `c79dbff` | Before this, deploys were manual pushes |
+| 2026-11-22 | Home-page cards read from `content/*.json`; content editor at `/admin/`; message form | `5aa2c3d`, `08045be`, `bcce741` | |
+| 2026-11-27 | Message form switched on with spam protection | `7cefab7` | |
+| 2026-12-25 | Recipe archive moved out of the repository to `~/Sites/nanoranch-private/Kitchen` | none | It had been sitting untracked inside the public repository |
+| 2026-12-25 | **Kitchen, Release 1** at `/space/kitchen` | `1e718bc` | 1,352 sources imported with no validation problems. Data uploaded to `~/kitchen-private/` (4.3 GB) |
+| 2026-12-26 | **Shared sign-in and signed email** | `fa8bdac` | `/account/` and the People page. Mail through Proton. Kitchen, Boston Begins and the message form moved to the shared mailer |
+| 2026-12-26 | Proton mail token saved on the host; shared sign-in switched on | none | Owner is the only person and the admin, with Kitchen and Boston Begins. Owner confirmed emails arrive without a warning |
+| 2026-12-26 | Handbook written (`docs/`) | pending | |
+| 2026-12-26 | Two family members added on the People page as members of Kitchen and Boston Begins; first manual backup of people and favorites | none | Corrects the earlier entry's "only person", which was true at switch-on. Backup opened and passed an integrity check December 27 |
+| 2026-12-27 | Administration and security work paused; pickup guide and security programme written | pending | |

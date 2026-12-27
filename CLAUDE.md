@@ -1,5 +1,7 @@
 # nanoranch
 
+**Start with the handbook in `docs/` (`docs/README.md`).** It holds the system overview, requirements, decision log, security model, operations runbook, test and release steps, and continuity plan, plus rules for AI assistants. Update it in the same commit as any change. This file covers the home page's design and code conventions.
+
 A static single-page website for [nanoranch.org](https://nanoranch.org) — a personal rewilding project (soil / space / soul) with a symbolic typographic mark `};{` whose elements animate into each section, on a dusk/dawn cosmic backdrop.
 
 The design source of truth is the handoff bundle at `~/Sites/nanoranch/design_handoff_nanoranch_homepage/` (README + `nanoranch.dc.html` behavioral reference + `design_system/`). The token files and SVG assets in this repo are verbatim copies from that bundle.

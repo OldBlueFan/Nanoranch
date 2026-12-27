@@ -1,0 +1,78 @@
+# 2. Requirements
+
+Last reviewed: December 27, 2026.
+
+What the owner asked for, in his words where possible, and where each item
+stands. Sources: the owner's "Build Kitchen" brief of December 25, 2026 (kept
+in the Claude project, not in this public repository) and his instructions in
+the working sessions of December 25 and 26.
+
+Status: **Done** (live and checked), **Partly**, **Not started**.
+
+## Principles that apply to everything
+
+| ID | Requirement | Status |
+|---|---|---|
+| P1 | Preservation without possession: Lori's collection gets care and accurate credit; each contributor keeps control of their own work and can leave with it | Partly: preservation and credit are in place; contributor features are not built |
+| P2 | Never impersonate Lori, invent recollections or manufacture a family voice. Family writing is left to the family | Done as a rule. One placeholder sentence on the Kitchen landing page is the builder's, awaiting the owner's words |
+| P3 | Private material never reaches the public site or repository | Done: archive moved out of the repository; private data lives outside the web folder |
+| P4 | The parent brand is always written nanoranch; Kitchen is a product name used without "the" | Done in the product. Note: sender names in email are the owner's choice |
+| P5 | Keep it clean and simple. No step-by-step approvals: the builder tests, it goes live, the owner tests in production | In force since December 25 |
+| P6 | Anyone the owner names must be able to take over, with an AI assistant's help, or shut everything down responsibly | Partly: this handbook exists; the Continuity Kit and successor practice runs are outstanding |
+
+## Kitchen
+
+| ID | Requirement | Status |
+|---|---|---|
+| K1 | One permanent address, `/space/kitchen`, with no trailing slash | Done |
+| K2 | `/kitchen` redirects to it in one hop, keeping any query string | Done |
+| K3 | `kitchen.nanoranch.org` redirects to it | Not started: needs the DreamHost panel |
+| K4 | Lori's Gallery (55 entries from her public site) is open to everyone | Done |
+| K5 | Everything else is the Vault, for invited family only | Done |
+| K6 | Browse and search every source, including scans not yet transcribed | Done |
+| K7 | Open the original photo, scan or PDF, with zoom and rotation for viewing | Done |
+| K8 | Cooking mode readable at arm's length on an iPad | Partly: large type and tap-to-mark-done; no ingredient scaling because recipes are not yet structured. Not yet tried on an iPad |
+| K9 | Clean printing, always light | Done; not yet checked on paper |
+| K10 | Favorites, private to each person | Done |
+| K11 | Light by default, Dark by choice, remembered, Kitchen only | Done |
+| K12 | Stewards can take the whole archive with them | Partly: the five original volume ZIPs download; per-format exports are not built |
+| K13 | Public images carry no location or device metadata | Done |
+| K14 | Add a recipe: photos from a phone, a note, save in seconds | Not started |
+| K15 | "Make my version" with the original kept untouched | Not started |
+| K16 | Comments, ratings, "Made it" journal | Not started |
+| K17 | Curation queue: duplicates, credits, uncertain transcriptions | Not started |
+| K18 | Structured recipes: ingredients, steps, scaling | Not started |
+| K19 | Text recognition for scans, on the owner's Mac only; handwriting transcribed by hand | Not started |
+| K20 | Personal exports (Markdown, JSON, CSV, offline HTML, print) and a tested restore | Not started |
+| K21 | Family cookbook as a printable PDF | Not started |
+| K22 | Check the owner's named test recipes (carnitas, Sedona lime bowl, vanilla buttercream, pumpkin cookies, brownies, the chocolate chip cookies marked "USE THIS ONE") | Not started |
+| K23 | Confirm all 55 gallery entries are still live on Lori's public site | Not started |
+
+## Sign-in and access
+
+| ID | Requirement | Status |
+|---|---|---|
+| A1 | One sign-in for all of nanoranch | Done |
+| A2 | The owner can easily manage who can open which area | Done: the People page |
+| A3 | Adding a future private area is easy | Done: one list entry and one check; see `lib/README.md` |
+| A4 | Roles are granted explicitly, never by family relationship | Done |
+| A5 | An admin does not automatically get into every area or see others' private notes | Done for areas; private notes do not exist yet |
+| A6 | Two named family members can act as stewards and step in for the owner | Partly: both were added as ordinary members on December 26; steward and admin roles wait for their agreement |
+| A7 | Launch membership is the owner and two family members; only admins invite | Done: all three are on the list. As of the December 26 backup, only the owner had signed in |
+
+## Email
+
+| ID | Requirement | Status |
+|---|---|---|
+| E1 | Sign-in emails arrive without an authentication warning | Done: confirmed by the owner December 26 |
+| E2 | A sturdy, long-term way to send mail from the site | Done: one mailer, Proton, signed |
+
+## Operations and continuity
+
+| ID | Requirement | Status |
+|---|---|---|
+| O1 | Requirements, decisions and security considerations are documented thoroughly | Done: this handbook |
+| O2 | Documentation is stored safely and reachable by successors | Partly: public handbook here; private Continuity Kit to be completed by the owner |
+| O3 | QA, UAT and future development can rely on the notes | Done: `06-testing-and-release.md` |
+| O4 | Automated, off-host, tested backups | Not started: see risk R1 |
+| O5 | The site can be run five years from now without a development project | Partly: no build step, few dependencies; yearly calendar in `05-operations.md` |
