@@ -14,3 +14,4 @@ Append-only. What reached the live site, and notable operational events.
 | 2026-12-26 | Handbook written (`docs/`) | pending | |
 | 2026-12-26 | Two family members added on the People page as members of Kitchen and Boston Begins; first manual backup of people and favorites | none | Corrects the earlier entry's "only person", which was true at switch-on. Backup opened and passed an integrity check December 27 |
 | 2026-12-27 | Administration and security work paused; pickup guide and security programme written | pending | |
+| 2026-12-31 | Home page trimmed to cards with content: two cards hidden in each of soil, space and soul (kept in the editor, "Show on the site" off); new Travel card in soul linking to `/soul/travel/` | pending | Content files only |

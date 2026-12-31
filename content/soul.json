@@ -4,7 +4,7 @@
     {
       "id": "bronco-benny-show",
       "title": "The Bronco Benny Show",
-      "published": true,
+      "published": false,
       "status": "In development",
       "thumbnail": "",
       "media": [],
@@ -13,11 +13,23 @@
     {
       "id": "immersive-memories",
       "title": "Immersive Memories",
-      "published": true,
+      "published": false,
       "status": "In development",
       "thumbnail": "",
       "media": [],
       "body": ""
+    },
+    {
+      "id": "travel",
+      "title": "Travel",
+      "published": true,
+      "thumbnail": "",
+      "media": [],
+      "body": "",
+      "link": {
+        "label": "Visit Travel",
+        "href": "/soul/travel/"
+      }
     },
     {
       "id": "maxmalloy",

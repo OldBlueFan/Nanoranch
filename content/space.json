@@ -28,7 +28,7 @@
     {
       "id": "reflection-hall",
       "title": "Reflection Hall",
-      "published": true,
+      "published": false,
       "status": "In development",
       "thumbnail": "",
       "media": [],
@@ -37,7 +37,7 @@
     {
       "id": "being-lori-ofrenda",
       "title": "'Being Lori' Ofrenda",
-      "published": true,
+      "published": false,
       "status": "In development",
       "thumbnail": "",
       "media": [],

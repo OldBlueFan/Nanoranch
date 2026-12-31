@@ -21,7 +21,7 @@
     {
       "id": "ranchland-beds",
       "title": "'Ranchland' Pollinator Beds",
-      "published": true,
+      "published": false,
       "status": "In development",
       "thumbnail": "",
       "media": [],
@@ -31,7 +31,7 @@
     {
       "id": "drip-line",
       "title": "Drip Line Irrigation Effort",
-      "published": true,
+      "published": false,
       "status": "In development",
       "thumbnail": "",
       "media": [],
