@@ -28,3 +28,4 @@ Append-only. What reached the live site, and notable operational events.
 | 2027-01-01 | Link cards for Earth & Cosmos, Kitchen and Weird Arcana; home card's picture address written in full. Built on branch `claude/link-previews` | pending | Not live until merged to `main` |
 | 2027-01-01 | Link cards merged to `main` on the owner's word, with his sentences for the home page, Kitchen and Weird Arcana | `e74417c` | The home page's search description now matches its card |
 | 2027-01-01 | Home page wording: the line above the mark reads "Rewilding in residence"; the cosmos added to the rewilding sentence; "personal rewilding" becomes "rewilding in residence". Built on branch `claude/home-copy` | pending | The longer line above the mark is kept to one line on phones with tighter letter-spacing |
+| 2027-01-01 | Home page wording merged to `main` on the owner's word | `eb5ad3c` | |
