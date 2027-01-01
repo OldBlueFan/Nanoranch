@@ -26,3 +26,4 @@ Append-only. What reached the live site, and notable operational events.
 | 2027-01-01 | Home page cards (round pictures, LEARN MORE or GO THERE, content by chat) merged to `main` on the owner's word | `755b67c` | Travel, MaxMalloy.com, Boston Begins and Kitchen now go straight to their destinations |
 | 2027-01-01 | Home page content by chat, first day: Boston Begins card hidden; pictures added to Kitchen, Travel and MaxMalloy.com; Weird Arcana card added to soul | `f5c5204`, `74a986d`, `236b1dd` | Content only |
 | 2027-01-01 | Link cards for Earth & Cosmos, Kitchen and Weird Arcana; home card's picture address written in full. Built on branch `claude/link-previews` | pending | Not live until merged to `main` |
+| 2027-01-01 | Link cards merged to `main` on the owner's word, with his sentences for the home page, Kitchen and Weird Arcana | `e74417c` | The home page's search description now matches its card |
