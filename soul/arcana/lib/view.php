@@ -28,7 +28,7 @@ function wa_page(string $title, string $body, array $person, string $flash = '',
 <link rel="stylesheet" href="/css/tokens/fonts.css"><link rel="stylesheet" href="/css/tokens/colors.css">
 <link rel="stylesheet" href="/css/tokens/typography.css"><link rel="stylesheet" href="/css/tokens/spacing.css">
 <link rel="stylesheet" href="/css/tokens/motion.css">
-<link rel="stylesheet" href="<?= WA ?>assets/arcana.css?v=3">
+<link rel="stylesheet" href="<?= WA ?>assets/arcana.css?v=4">
 </head>
 <body>
 <?= wa_sky() ?>

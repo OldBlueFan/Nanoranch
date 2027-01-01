@@ -31,7 +31,7 @@ a:hover { color: var(--text-primary); }
 .wa-skip { position: absolute; left: -999px; } .wa-skip:focus { left: 12px; top: 12px; z-index: 9; background: var(--sky-1); padding: 10px 14px; }
 
 /* ── Frame ───────────────────────────────────────────────────────────── */
-.wa-top { display: flex; justify-content: space-between; align-items: center; gap: 4px 18px; flex-wrap: wrap; padding: var(--pad-nav); }
+.wa-top { display: flex; justify-content: space-between; align-items: center; gap: 4px 18px; flex-wrap: wrap; padding: var(--pad-nav); padding-bottom: 2px; }
 .wa-mark { font: var(--wordmark-weight-nav) var(--wordmark-size-nav)/1 var(--font-display); color: var(--text-primary); text-decoration: none; padding: 12px 0; }
 .wa-mark span { font-style: italic; font-weight: var(--mark-weight); }
 .wa-nav { display: flex; flex-wrap: wrap; gap: 0 20px; }
@@ -61,7 +61,7 @@ a:hover { color: var(--text-primary); }
   .wa-sky { opacity: .55; }
   .wa-sky circle:nth-child(5n + 2), .wa-sky circle:nth-child(5n + 4) { display: none; }
 }
-main { max-width: 64rem; margin: 0 auto; padding: 3vh var(--pad-page-x) 56px; }
+main { max-width: 64rem; margin: 0 auto; padding: 0 var(--pad-page-x) 56px; }
 .wa-foot { text-align: center; padding: 0 var(--pad-page-x) 40px; color: var(--text-dim); font-size: 1rem; }
 .wa-foot p { margin: 0; }
 
@@ -85,8 +85,8 @@ p.wa-dim { margin: 2px 0 10px; }
 @font-face { font-family: "WA Bungee"; src: url(fonts/bungee-shade.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: "WA Rye"; src: url(fonts/rye.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: "WA Glitch"; src: url(fonts/rubik-glitch.woff2) format("woff2"); font-display: swap; }
-.wa-name { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 .32em; margin-bottom: 12px; }
-.wa-weird { display: inline-flex; align-items: baseline; gap: .05em; font-size: 1.12em; line-height: 1.25; padding: 0 .1em;
+.wa-name { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 .32em; margin-bottom: 8px; }
+.wa-weird { display: inline-flex; align-items: baseline; gap: .05em; font-size: 1.12em; line-height: 1.12; padding: 0 .1em;
   filter: drop-shadow(0 0 14px color-mix(in srgb, var(--lab-cyan) 45%, transparent)) drop-shadow(0 0 3px color-mix(in srgb, var(--lab-gold) 40%, transparent)); }
 .wa-weird span { display: inline-block; color: var(--accent-gold-strong); font-weight: 400; }
 .wa-w1 { font-family: "WA Monoton", var(--font-display); transform: rotate(-7deg) translateY(.04em); }
@@ -199,4 +199,22 @@ summary { cursor: pointer; color: var(--text-dim); min-height: var(--hit-min); p
 .wa-row--out .wa-row__title { color: var(--text-soft); }
 .wa-editcard { margin: 0 0 34px; }
 
+/* Phones: cards about a third smaller, so a whole card and its buttons fit on one screen. */
+@media (max-width: 699px) {
+  .wa-card { width: min(50vw, 190px); }
+  .wa-face, .wa-back { padding: 15px 12px 12px; border-radius: 9px; }
+  .wa-face::before, .wa-back::before { inset: 5px; border-radius: 5px; }
+  .wa-card--back::before, .wa-card--back::after { border-radius: 9px; }
+  .wa-rank { font-size: 8.5px; }
+  .wa-art { margin: 3px 0 2px; }
+  .wa-arcana { font-size: .84rem; }
+  .wa-title { font-size: 1.08rem; }
+  .wa-note { font-size: .8rem; line-height: 1.25; margin-top: 4px; }
+  .wa-facts { font-size: .74rem; margin-top: 4px; }
+  .wa-back__mark { font-size: 1.35rem; }
+  .wa-table { gap: 30px; }
+  .wa-seat { gap: 12px; }
+  .wa-pile { margin: 2px 0 22px; }
+  .wa-lede { margin-bottom: 18px; }
+}
 @media (prefers-reduced-motion: reduce) { .wa-turn .wa-card__in, .wa-tw, .wa-weird span { animation: none; } }
