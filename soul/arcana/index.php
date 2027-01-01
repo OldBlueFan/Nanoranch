@@ -103,5 +103,11 @@ if (preg_match('#^card/(\d{1,9})$#D', $path, $m)) {
     wa_page($card['title'], wa_edit($card), $person, $flash, $bad);
 }
 
+if ($path === 'reset') {
+    if ($do === 'reset' && ($_POST['sure'] ?? '') === '1') { arc_reset(); wa_go('', 'The deck is whole again. Every card is back in.'); }
+    $n = ['cards' => count(arc_cards()), 'plays' => count(arc_plays()), 'pledged' => count(arc_pledged()), 'table' => arc_open_draw() ? 1 : 0];
+    wa_page('Start over', wa_reset($n), $person, $post ? 'Tick the box to start over.' : $flash, $post || $bad);
+}
+
 http_response_code($post ? 405 : 404);
 wa_page('Not found', '<h1 class="wa-h1">Not found</h1><p class="wa-lede"><a href="' . WA . '">Back to the deck</a>.</p>', $person);

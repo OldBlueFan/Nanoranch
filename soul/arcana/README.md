@@ -29,6 +29,10 @@ A private deck of things to do, drawn like tarot. Lives at
 
 "Today" is the date in Austin (`ARCANA_TZ`).
 
+**Start the deck over** (footer of every page, `/soul/arcana/reset`) is for
+demonstrations. It keeps every card and returns it to the deck, and clears the
+table, pledges, rests and the played pile after a ticked confirmation.
+
 ## Adding cards
 
 One at a time at `/soul/arcana/add`. Or paste a list under "Add several at
@@ -48,4 +52,4 @@ NANORANCH_PRIVATE=/tmp/private php -S localhost:8931 lib/dev-router.php
 The sign-in code is printed to the server's console. `ARCANA_MAJOR_ODDS=1`
 makes every draw a Major, `0` none.
 
-`soul/arcana/tests/run.sh` runs 47 checks with invented people and cards.
+`soul/arcana/tests/run.sh` runs 49 checks with invented people and cards.

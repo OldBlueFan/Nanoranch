@@ -67,6 +67,7 @@ are listed in `06-testing-and-release.md`.
 | W8 | Either person can add a card on the site; the first list is pasted in once | Built |
 | W9 | Keep the nanoranch look; line pictures per suit (a bass, a staff, a small ranch house) and per Major | Built. Pictures are the builder's own drawings of ordinary objects |
 | W10 | A card can carry a last day and the weekdays its place is closed, and the deck respects both | Built. The builder's suggestion, accepted by the owner |
+| W12 | A reset, with a confirmation, so the deck can be demonstrated more than once | Built January 1, 2027. Keeps every card; clears the table, pledges, rests and played pile |
 | W11 | The cards themselves never enter the public repository | Built: they live in `arcana.sqlite` on the host |
 
 ## Sign-in and access

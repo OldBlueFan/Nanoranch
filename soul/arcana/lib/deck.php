@@ -288,6 +288,19 @@ function arc_put_back(): string
     return '';
 }
 
+/**
+ * Starts the deck over, for showing someone how it works. Every card stays and
+ * goes back in the deck; the table, the pledges, the rests and the played pile
+ * are cleared. The played pile's dates cannot be brought back.
+ */
+function arc_reset(): void
+{
+    $db = arc_db(); $db->exec('BEGIN IMMEDIATE');
+    $db->exec('DELETE FROM draw_cards'); $db->exec('DELETE FROM draws'); $db->exec('DELETE FROM plays');
+    $db->exec("UPDATE cards SET state = 'deck', rest_until = 0");
+    $db->exec('COMMIT');
+}
+
 // ── Reading the deck ────────────────────────────────────────────────────────
 
 /** How many cards could be drawn today, by suit, and how many Majors are in the deck. */

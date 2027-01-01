@@ -75,6 +75,9 @@ post "$T/a" $M "" -d do=putback >/dev/null
 ok "a pledged Major, once done, goes to the played pile" 'post "$T/a" $M "" -d do=kept -d card=$MJ -d keep=0 >/dev/null && [ "$(q "select state from cards where id=$MJ")" = retired ] && [ "$(q "select count(*) from plays where card_id=$MJ")" = 1 ]'
 ok "a redraw of one card can turn up a Major" 'q "update cards set state=\"deck\" where id=$MJ" >/dev/null; post "$T/a" $U "" -d do=draw -d mode=one >/dev/null; [ "$(held suit)" != major ] && post "$T/a" $M "" -d do=redraw -d dc=$(dc 0) >/dev/null && [ "$(held suit)" = major ]'
 ok "removing the card on the table clears the table" 'post "$T/a" $U card/$MJ -d do=remove -d sure=1 >/dev/null && [ "$(q "select count(*) from draws where closed=0")" = 0 ] && [ "$(code -b "$T/a" $U$A/)" = 200 ]'
+post "$T/a" $U "" -d do=draw -d mode=one >/dev/null; post "$T/a" $U "" -d do=done -d dc=$(dc 0) -d keep=1 >/dev/null; N=$(q "select count(*) from cards")
+ok "starting over asks first, and says what is lost" 'curl -s -b "$T/a" $U$A/reset | grep -q "entries in the played pile" && [ "$(code -b "$T/a" -d do=reset -d sure=1 $U$A/reset)" = 403 ] && post "$T/a" $U reset -d do=reset >/dev/null && [ "$(q "select count(*) from plays")" != 0 ]'
+ok "starting over keeps every card and clears the rest" 'post "$T/a" $U reset -d do=reset -d sure=1 >/dev/null && [ "$(q "select count(*) from cards")" = "$N" ] && [ "$(q "select (select count(*) from plays)+(select count(*) from draws)+(select count(*) from draw_cards)+(select count(*) from cards where state<>\"deck\" or rest_until<>0)")" = 0 ] && grep -q "whole again" "$T/body"'
 ok "withdrawing access applies at once" 'sql auth.sqlite "delete from access where email=\"bo@example.test\"" >/dev/null; [ "$(code -b "$T/b" $U$A/)" = 302 ]'
 ok "no PHP warnings" '! grep -i -E "warning|fatal|deprecated|notice:" "$T/log" "$T/logm"'
 echo "passed $pass, failed $fail"; [ $fail = 0 ]

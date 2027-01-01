@@ -42,7 +42,7 @@ function wa_page(string $title, string $body, array $person, string $flash = '',
 <?php if ($flash !== ''): ?><p class="wa-flash<?= $bad ? ' wa-flash--bad' : '' ?>" role="<?= $bad ? 'alert' : 'status' ?>"><?= h($flash) ?></p><?php endif; ?>
 <?= $body ?>
 </main>
-<footer class="wa-foot"><p>Signed in as <?= h($person['name']) ?>. <a href="/account/">Account</a></p></footer>
+<footer class="wa-foot"><p>Signed in as <?= h($person['name']) ?>. <a href="/account/">Account</a> <span aria-hidden="true">·</span> <a href="<?= WA ?>reset">Start the deck over</a></p></footer>
 </body>
 </html>
 <?php exit;
@@ -171,6 +171,20 @@ function wa_played(array $plays): string
         $html .= '</li>';
     }
     return $html . '</ul>';
+}
+
+/** The confirmation before the deck is started over. $n counts what would be cleared. */
+function wa_reset(array $n): string
+{
+    $plural = fn(int $k, string $one, string $many) => $k . ' ' . ($k === 1 ? $one : $many);
+    $lost = array_filter([$n['table'] ? 'the cards on the table' : '', $n['pledged'] ? $plural($n['pledged'], 'pledged Major', 'pledged Majors') : '',
+        $n['plays'] ? $plural($n['plays'], 'entry in the played pile, with its date', 'entries in the played pile, with their dates') : '']);
+    return '<h1 class="wa-h1">Start over</h1><p class="wa-lede">A reader wouldn’t. This is for showing someone how the deck works.</p>'
+        . '<div class="wa-form"><p>All ' . $plural($n['cards'], 'card stays', 'cards stay') . ' and every one goes back in the deck, rested or retired or not.</p>'
+        . '<p>' . ($lost ? 'This clears ' . h(implode(', ', $lost)) . '. That history can’t be brought back.' : 'Nothing has been played yet, so nothing is lost.') . '</p></div>'
+        . '<form class="wa-form" method="post" action="' . WA . 'reset">' . wa_csrf() . '<input type="hidden" name="do" value="reset">'
+        . '<label class="wa-check"><input type="checkbox" name="sure" value="1" required>Yes, start the deck over</label><button>Start over</button></form>'
+        . '<p class="wa-center"><a href="' . WA . '">Leave it as it is</a></p>';
 }
 
 function wa_form(array $c, ?int $id): string
