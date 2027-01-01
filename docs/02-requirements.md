@@ -83,6 +83,18 @@ the builder in a browser at phone and desktop widths.
 | H4 | A GO THERE card has no panel of its own | Built: no photos, text or message form |
 | H5 | The editor at `/admin/` stays as a fallback for manual editing | Built: it has the two new fields |
 
+## Link cards
+
+Asked for by the owner on January 1, 2027: a link to any part of nanoranch,
+sent in a message, should show a card with a picture, a title and a sentence.
+
+| ID | Requirement | Status |
+|---|---|---|
+| L1 | The home page has a card | Built: it had one; its picture's address is now written in full so every app can load it |
+| L2 | Soil, Space and Soul each have their own card | Not doing, by the owner's choice (D-034): they are not separate addresses, so their links show the home card |
+| L3 | Each sub-site has its own card, using the picture from its home page card | Built for Earth & Cosmos, Kitchen and Weird Arcana. Boston Begins is on hold at the owner's request |
+| L4 | Every future sub-site has a card | A rule: see `05-operations.md`, "Link cards" |
+
 ## Sign-in and access
 
 | ID | Requirement | Status |

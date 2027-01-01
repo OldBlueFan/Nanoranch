@@ -35,8 +35,10 @@ function view_page(string $title, string $main, array $o = []): void
 <meta property="og:title" content="<?= e($title === 'Kitchen' ? 'Kitchen' : $title . ' — Kitchen') ?>">
 <meta property="og:site_name" content="nanoranch">
 <meta property="og:type" content="website">
-<?php if (!empty($o['og_image'])): ?><meta property="og:image" content="<?= e($o['og_image']) ?>">
-<?php endif; endif; if (!empty($o['description'])): ?><meta name="description" content="<?= e($o['description']) ?>">
+<meta property="og:image" content="<?= e($o['og_image'] ?? SITE . '/img/share/kitchen.jpg') ?>">
+<meta property="og:description" content="<?= e($o['description'] ?? 'Recipes from Lori’s collection: her gallery is open to everyone.') ?>">
+<meta name="twitter:card" content="summary">
+<?php endif; if (!empty($o['description'])): ?><meta name="description" content="<?= e($o['description']) ?>">
 <?php endif; ?>
 <meta name="application-name" content="Kitchen">
 <meta name="apple-mobile-web-app-title" content="Kitchen">

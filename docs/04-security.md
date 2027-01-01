@@ -1,6 +1,6 @@
 # 4. Security
 
-Last reviewed: December 31, 2026.
+Last reviewed: January 1, 2027.
 
 No secret values appear in this file. It records what protects what, where
 secrets are kept, and what risks were accepted knowingly.
@@ -85,6 +85,16 @@ minutes. Members should be told.
   Pages send a content policy that allows no scripts, and tell browsers and
   search engines not to cache or index them.
 - The area's name appears in this public repository. Its contents do not.
+
+## Link cards
+
+An area listed in `lib/areas.php` may carry a `card`: a title, a picture and
+one sentence. The sign-in page shows it, as hidden page information, to any
+signed-out visitor sent there from that area, so that a link shared in a
+message looks right. Anyone with the link can therefore read those three
+things. Keep them free of names, places and anything else private. The
+pictures are public files in `img/share/`. Weird Arcana has a card; Boston
+Begins and Kitchen's Vault do not.
 
 ## Where secrets live
 

@@ -13,7 +13,7 @@ Nothing in this folder is an address (`.htaccess` denies it).
 
 ## Adding a private area
 
-1. Add it to `areas.php`. It appears on the People page at once.
+1. Add it to `areas.php`. It appears on the People page at once. Give it a `card` (title, description, image in `/img/share/`) if a shared link should show one; anyone with the link can read the card, so nothing private goes in it.
 2. At the top of its PHP front controller:
 
    ```php

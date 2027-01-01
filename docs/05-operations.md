@@ -107,6 +107,22 @@ See `lib/README.md`. In short: add it to `lib/areas.php`, call
 `nr_require('its-key')` at the top of its code, and make sure every file in
 it passes through that check.
 
+## Link cards
+
+What a link shows when it is sent in a message. No part of nanoranch goes
+live without one.
+
+| Part | Where its card is set |
+|---|---|
+| Home page (and Soil, Space, Soul) | `index.html`, top of the file |
+| A public static sub-site, e.g. Earth & Cosmos | The top of its own `index.html` |
+| Kitchen | `space/kitchen-app/lib/view.php`; every public Kitchen page shares it |
+| A private area, e.g. Weird Arcana | Its `card` in `lib/areas.php` |
+
+The picture is a square JPEG in `img/share/`, at most 1200 pixels, metadata
+removed. The owner approves the sentence. After a change, text the link to
+yourself; an app may show the old card for a day or so.
+
 ## Home page content
 
 Cards are normally added, changed and removed in a conversation with an AI

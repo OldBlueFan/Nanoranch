@@ -17,15 +17,23 @@ function go(string $to): never { header('Location: ' . $to, true, 303); exit; }
 function csrf(): string { return '<input type="hidden" name="csrf" value="' . h(nr_csrf()) . '">'; }
 function flash(string $msg, bool $bad = false): string { return $msg === '' ? '' : '<p class="a-flash' . ($bad ? ' a-flash--bad' : '') . '" role="' . ($bad ? 'alert' : 'status') . '">' . h($msg) . '</p>'; }
 
-function page(string $title, string $main, bool $wide = false): never
+/** $card: the link-preview card of the area a signed-out visitor was sent here from, if it has one. */
+function page(string $title, string $main, bool $wide = false, ?array $card = null): never
 {
-    $u = nr_user(); ?><!doctype html>
+    $u = nr_user(); $site = 'https://nanoranch.org'; ?><!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title><?= h($title) ?> — nano};{ranch</title>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<?php if ($card): ?><meta property="og:title" content="<?= h($card['title']) ?>">
+<meta property="og:description" content="<?= h($card['description']) ?>">
+<meta property="og:url" content="<?= h($site . $card['url']) ?>">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="nanoranch">
+<meta property="og:image" content="<?= h($site . $card['image']) ?>">
+<meta name="twitter:card" content="summary">
+<?php endif; ?><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/tokens/fonts.css"><link rel="stylesheet" href="/css/tokens/colors.css">
 <link rel="stylesheet" href="/css/tokens/typography.css"><link rel="stylesheet" href="/css/tokens/spacing.css">
 <link rel="stylesheet" href="/account/account.css?v=1">

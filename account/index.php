@@ -46,7 +46,8 @@ if (!$user || $confirm) {
   <input id="email" name="email" type="email" autocomplete="email" value="<?= h($email) ?>" required autofocus><?php endif; ?>
   <button type="submit">Email me a code</button></form>
 <?php endif;
-    page($confirm ? 'Confirm it’s you' : 'Sign in', (string) ob_get_clean());
+    $card = !$confirm && $area && isset(nr_areas()[$area]['card']) ? nr_areas()[$area]['card'] + ['url' => nr_areas()[$area]['url']] : null;
+    page($confirm ? 'Confirm it’s you' : 'Sign in', (string) ob_get_clean(), false, $card);
 }
 
 $denied = ($a = nr_area_of($next)) && !nr_role($a) ? nr_areas()[$a]['name'] : '';

@@ -33,7 +33,7 @@ ok "setup saves privately and hides the token" '[ "$(stat -c %a "$T/private/mail
 if [ -f "$R/api/message.php" ]; then
   conf localhost "$T/c"; mock ok; mkdir -p "$T/site/content"; ln -s "$R/api" "$T/site/api"; ln -s "$R/lib" "$T/site/lib"
   echo "<?php return ['email_to'=>'max@example.test','allowed_origins'=>['http://t'],'turnstile_secret'=>''];" > "$T/private/messages.php"
-  sec=$(ls "$R/content/" | sed -n 's/\.json$//p' | grep -m1 space); id=$(python3 -c "import json;print(json.load(open('$R/content/space.json'))['cards'][0]['id'])")
+  sec=$(ls "$R/content/" | sed -n 's/\.json$//p' | grep -m1 space); id=$(python3 -c "import json;print(next(c['id'] for c in json.load(open('$R/content/space.json'))['cards'] if c.get('published') is not False))")
   (cd "$R" && exec php -S 127.0.0.1:8942 -t "$R" >"$T/web" 2>&1) & PIDS+=($!); sleep .6
   J="{\"section\":\"$sec\",\"card\":\"$id\",\"message\":\"Hello\",\"phone\":\"5125550100\",\"elapsed\":9000,\"website\":\"\"}"
   ok "message form delivers" '[ "$(curl -s -o /dev/null -w "%{http_code}" -H "Origin: http://t" -d "$J" http://127.0.0.1:8942/api/message.php)" = 200 ] && sleep .2 && [ "$(f "r[\"to\"]+str(\"Hello\" in m.get_content())")" = "RCPT TO:<max@example.test>True" ]'
