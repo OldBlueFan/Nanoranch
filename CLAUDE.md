@@ -107,6 +107,7 @@ curl -s https://nanoranch.org/ | grep 'og:title'   # should match the just-deplo
 
 ## Conventions
 
+- `index.html` loads `css/main.css?v=…` and `js/main.js?v=…`. Change the `v` value (the date) whenever either file changes, or phones keep showing the old one with the new page.
 - No external JS dependencies — vanilla JS, no framework, single IIFE in `js/main.js`.
 - Prefer updating existing tokens over adding new variables.
 - Responsive breakpoint is 700px (`--breakpoint-narrow`): section views become a scrollable column, cards stack full-width, the flown mark element drops behind content (`z-index` 15 < section layer 20).
