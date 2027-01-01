@@ -44,6 +44,19 @@
         "label": "Visit Now",
         "href": "https://maxmalloy.com"
       }
+    },
+    {
+      "id": "weird-arcana",
+      "title": "Weird Arcana",
+      "published": true,
+      "thumbnail": "/media/weird-arcana-thumb.webp",
+      "media": [],
+      "body": "",
+      "action": "go",
+      "link": {
+        "label": "Visit Weird Arcana",
+        "href": "/soul/arcana/"
+      }
     }
   ]
 }
