@@ -17,4 +17,5 @@ Append-only. What reached the live site, and notable operational events.
 | 2026-12-31 | Home page trimmed to cards with content: two cards hidden in each of soil, space and soul (kept in the editor, "Show on the site" off); new Travel card in soul linking to `/soul/travel/` | pending | Content files only |
 | 2026-12-31 | **Weird Arcana** built on branch `claude/soul-arcana`: a private deck at `/soul/arcana/` behind the shared sign-in | pending | Not live until merged to `main`. No cards are in the repository |
 | 2026-12-31 | **Weird Arcana** merged to `main` on the owner's word, to be previewed live | `6e566b0` | No one holds the area until the owner grants it on the People page. Its rewrite rules were first exercised by this release |
-| 2027-01-01 | Weird Arcana: **Start the deck over**, with a confirmation, for demonstrations | pending | Clears the played pile for good; cards are kept |
+| 2027-01-01 | Weird Arcana: **Start the deck over**, with a confirmation, for demonstrations | `16340f6` | Clears the played pile for good; cards are kept |
+| 2027-01-01 | Weird Arcana look: labradorite horizon, a denser star field with twinkle, and "Weird" set in five faces with a shimmering fill | pending | Five small font files added under `soul/arcana/assets/fonts/` |

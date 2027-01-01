@@ -9,20 +9,22 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 /* The sky sits on its own fixed layer, so it never scrolls or repeats. */
-body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+body::before { content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  /* The horizon: labradorite colour in large soft zones, over the dusk sky. */
   background:
-    radial-gradient(1.2px 1.2px at 12% 18%, var(--star) 50%, transparent 52%),
-    radial-gradient(1px 1px at 27% 62%, var(--star) 50%, transparent 52%),
-    radial-gradient(1.4px 1.4px at 44% 9%, var(--star) 50%, transparent 52%),
-    radial-gradient(1px 1px at 58% 38%, var(--star) 50%, transparent 52%),
-    radial-gradient(1.2px 1.2px at 71% 14%, var(--star) 50%, transparent 52%),
-    radial-gradient(1px 1px at 83% 52%, var(--star) 50%, transparent 52%),
-    radial-gradient(1.3px 1.3px at 92% 26%, var(--star) 50%, transparent 52%),
-    radial-gradient(1px 1px at 6% 78%, var(--star) 50%, transparent 52%),
-    radial-gradient(1px 1px at 36% 84%, var(--star) 50%, transparent 52%),
-    radial-gradient(1.2px 1.2px at 66% 76%, var(--star) 50%, transparent 52%),
+    radial-gradient(46% 20% at 18% 103%, color-mix(in srgb, var(--lab-cyan) 42%, transparent) 0%, transparent 72%),
+    radial-gradient(40% 17% at 82% 104%, color-mix(in srgb, var(--lab-gold) 30%, transparent) 0%, transparent 72%),
+    radial-gradient(52% 22% at 50% 106%, color-mix(in srgb, var(--lab-green) 30%, transparent) 0%, transparent 74%),
+    radial-gradient(60% 30% at 70% 112%, color-mix(in srgb, var(--lab-amber) 20%, transparent) 0%, transparent 70%),
+    radial-gradient(120% 40% at 50% 110%, color-mix(in srgb, var(--lab-teal) 46%, transparent) 0%, color-mix(in srgb, var(--lab-cobalt) 34%, transparent) 42%, transparent 74%),
     var(--glow-horizon), var(--gradient-dusk);
 }
+.wa-sky { position: fixed; inset: 0; z-index: -1; pointer-events: none; fill: rgb(255, 250, 240); }
+.wa-tw { animation: nrTwinkle 4.2s ease-in-out infinite; }
+.wa-tw2 { animation-duration: 3.1s; animation-delay: 1.3s; } .wa-tw3 { animation-duration: 5.6s; animation-delay: 2.4s; }
+.wa-tw4 { animation-duration: 2.6s; animation-delay: .6s; } .wa-tw5 { animation-duration: 6.8s; animation-delay: 3.5s; }
+.wa-tw6 { animation-duration: 3.8s; animation-delay: 4.4s; }
+.wa-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 :focus-visible { outline: var(--focus-ring); outline-offset: 3px; border-radius: 2px; }
 a { color: var(--accent-gold); text-decoration-color: var(--accent-gold-dim); text-underline-offset: .2em; }
 a:hover { color: var(--text-primary); }
@@ -54,6 +56,34 @@ p.wa-dim { margin: 2px 0 10px; }
 .wa-section { margin-top: 54px; }
 .wa-flash { max-width: 34rem; margin: 0 auto 22px; padding: 12px 16px; border-left: 3px solid var(--lab-green); background: var(--surface-card); }
 .wa-flash--bad { border-color: hsl(8, 80%, 66%); }
+
+/* ── The name. "Weird" breaks the brand on purpose: five faces, one per letter,
+   filled with moving labradorite colour. ─────────────────────────────── */
+@font-face { font-family: "WA Monoton"; src: url(fonts/monoton.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "WA Fraktur"; src: url(fonts/unifrakturmaguntia.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "WA Bungee"; src: url(fonts/bungee-shade.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "WA Rye"; src: url(fonts/rye.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "WA Glitch"; src: url(fonts/rubik-glitch.woff2) format("woff2"); font-display: swap; }
+.wa-name { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 .32em; margin-bottom: 12px; }
+.wa-weird { display: inline-flex; align-items: baseline; gap: .05em; font-size: 1.12em; line-height: 1.25; padding: 0 .1em;
+  filter: drop-shadow(0 0 14px color-mix(in srgb, var(--lab-cyan) 45%, transparent)) drop-shadow(0 0 3px color-mix(in srgb, var(--lab-gold) 40%, transparent)); }
+.wa-weird span { display: inline-block; color: var(--accent-gold-strong); font-weight: 400; }
+.wa-w1 { font-family: "WA Monoton", var(--font-display); transform: rotate(-7deg) translateY(.04em); }
+.wa-w2 { font-family: "WA Fraktur", var(--font-display); font-size: 1.28em; transform: rotate(5deg) translateY(.03em); }
+.wa-w3 { font-family: "WA Bungee", var(--font-display); font-size: .9em; transform: rotate(-3deg) translateY(-.08em); }
+.wa-w4 { font-family: "WA Rye", var(--font-display); font-size: 1.22em; transform: rotate(8deg) translateY(.02em); }
+.wa-w5 { font-family: "WA Glitch", var(--font-display); font-size: 1.04em; transform: rotate(-5deg) translateY(.05em); }
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .wa-weird span {
+    background-image: linear-gradient(112deg, var(--lab-cyan) 0%, var(--lab-milk) 12%, color-mix(in srgb, var(--lab-cobalt) 55%, #fff) 24%, var(--lab-gold) 38%,
+      var(--lab-green) 52%, var(--lab-cyan) 64%, color-mix(in srgb, var(--lab-deep) 45%, #fff) 76%, var(--lab-amber) 88%, var(--lab-cyan) 100%);
+    background-size: 420% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+    animation: waSheen 9s ease-in-out infinite alternate;
+  }
+  .wa-w2 { animation-delay: -1.8s !important; } .wa-w3 { animation-delay: -3.9s !important; }
+  .wa-w4 { animation-delay: -5.5s !important; } .wa-w5 { animation-delay: -7.2s !important; }
+}
+@keyframes waSheen { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
 
 /* ── Buttons and forms ───────────────────────────────────────────────── */
 form { margin: 0; }
@@ -148,4 +178,4 @@ summary { cursor: pointer; color: var(--text-dim); min-height: var(--hit-min); p
 .wa-row--out .wa-row__title { color: var(--text-soft); }
 .wa-editcard { margin: 0 0 34px; }
 
-@media (prefers-reduced-motion: reduce) { .wa-turn .wa-card__in { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .wa-turn .wa-card__in, .wa-tw, .wa-weird span { animation: none; } }

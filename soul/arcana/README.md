@@ -12,6 +12,8 @@ A private deck of things to do, drawn like tarot. Lives at
   `lib/art.php` the pictures (hand-written SVG line drawings).
 - **No card is in this repository.** Cards, draws and the played pile are in
   `~/nanoranch-private/arcana.sqlite` on the host, created on first visit.
+- The star field is drawn on the server with the home page's seeded generator.
+  The fonts for the word "Weird" are in `assets/fonts/` (see its README).
 - No scripts. Every action is a form; the card turn is a CSS animation.
 
 ## The rules

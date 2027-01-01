@@ -28,9 +28,10 @@ function wa_page(string $title, string $body, array $person, string $flash = '',
 <link rel="stylesheet" href="/css/tokens/fonts.css"><link rel="stylesheet" href="/css/tokens/colors.css">
 <link rel="stylesheet" href="/css/tokens/typography.css"><link rel="stylesheet" href="/css/tokens/spacing.css">
 <link rel="stylesheet" href="/css/tokens/motion.css">
-<link rel="stylesheet" href="<?= WA ?>assets/arcana.css?v=1">
+<link rel="stylesheet" href="<?= WA ?>assets/arcana.css?v=2">
 </head>
 <body>
+<?= wa_sky() ?>
 <a class="wa-skip" href="#main">Skip to the cards</a>
 <header class="wa-top">
   <a class="wa-mark" href="/" aria-label="nanoranch home">nano<span>};{</span>ranch</a>
@@ -46,6 +47,35 @@ function wa_page(string $title, string $body, array $person, string $flash = '',
 </body>
 </html>
 <?php exit;
+}
+
+/**
+ * The star field: the home page's seeded generator (seed 42), with more stars
+ * and drawn on the server because this area runs no scripts. A few twinkle.
+ */
+function wa_sky(): string
+{
+    $s = 42;
+    $rnd = function () use (&$s): float { $s = ($s * 1664525 + 1013904223) & 0xFFFFFFFF; return $s / 4294967296; };
+    $svg = '<svg class="wa-sky" width="100%" height="100%" aria-hidden="true" focusable="false">';
+    for ($i = 0; $i < 420; $i++) {
+        $big = $rnd() < 0.1;
+        $r = $big ? 1.1 + $rnd() * 0.7 : 0.35 + $rnd() * 0.7;
+        $x = number_format($rnd() * 100, 2); $y = number_format(pow($rnd(), 1.25) * 94, 2);   // a little thinner toward the horizon
+        $a = number_format(0.3 + $rnd() * 0.7, 2);
+        $tw = $rnd() < 0.16 ? ' class="wa-tw wa-tw' . (1 + (int) ($rnd() * 6)) . '"' : '';
+        if ($big) $svg .= '<circle cx="' . $x . '%" cy="' . $y . '%" r="' . number_format($r * 2.1, 1) . '" fill-opacity=".07"/>';
+        $svg .= '<circle cx="' . $x . '%" cy="' . $y . '%" r="' . number_format($r, 2) . '" fill-opacity="' . $a . '"' . $tw . '/>';
+    }
+    return $svg . '</svg>';
+}
+
+/** The name. "Weird" is set one letter per typeface, on purpose off-brand. */
+function wa_name(): string
+{
+    $html = '<h1 class="wa-h1 wa-name"><span class="wa-vh">Weird Arcana</span><span class="wa-weird" aria-hidden="true">';
+    foreach (['W', 'e', 'I', 'r', 'D'] as $i => $ch) $html .= '<span class="wa-w' . ($i + 1) . '">' . $ch . '</span>';
+    return $html . '</span> <span aria-hidden="true">Arcana</span></h1>';
 }
 
 function wa_days(string $closed): string
@@ -87,7 +117,7 @@ function wa_back(): string { return arc_svg('tetherball') . '<p class="wa-back__
 
 function wa_home(array $person, ?array $draw, array $counts, array $pledged, bool $fresh): string
 {
-    $html = '<h1 class="wa-h1">Weird Arcana</h1>';
+    $html = wa_name();
     if ($draw) {
         $held = array_values(array_filter($draw['cards'], fn($c) => $c['status'] === 'held'));
         $majorUp = (bool) array_filter($held, fn($c) => $c['suit'] === 'major');
