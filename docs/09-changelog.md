@@ -32,3 +32,4 @@ Append-only. What reached the live site, and notable operational events.
 | 2027-01-01 | Home page now loads its styles and script with a version tag. The owner's phone had shown the new wording with the old styles, so the top line wrapped off-centre | pending | Change the tag whenever `css/main.css` or `js/main.js` changes; see `CLAUDE.md` |
 | 2027-01-01 | Weird Arcana: an "Add a card" button at the foot of The deck | pending | |
 | 2027-01-01 | Home page cards sit two to a row on phones, smaller, so a section with several shows several at once; an opened card still takes the full width. Built on branch `claude/smaller-cards` | pending | Desktop unchanged |
+| 2027-01-01 | Smaller home page cards on phones merged to `main` on the owner's word | `08a92dd` | |
