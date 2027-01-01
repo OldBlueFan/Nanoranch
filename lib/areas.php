@@ -17,5 +17,5 @@ return [
     'arcana'  => ['name' => 'Weird Arcana', 'base' => '/soul/arcana', 'url' => '/soul/arcana/',
         'roles' => ['member' => 'Member'],
         'card' => ['title' => 'Weird Arcana', 'image' => '/img/share/weird-arcana.jpg',
-            'description' => 'A deck of cards for deciding what to do next. Draw one and see where the day goes.']],
+            'description' => 'Draw your day from a deck to learn what weirdness and wonder awaits.']],
 ];
