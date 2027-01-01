@@ -28,7 +28,7 @@ function wa_page(string $title, string $body, array $person, string $flash = '',
 <link rel="stylesheet" href="/css/tokens/fonts.css"><link rel="stylesheet" href="/css/tokens/colors.css">
 <link rel="stylesheet" href="/css/tokens/typography.css"><link rel="stylesheet" href="/css/tokens/spacing.css">
 <link rel="stylesheet" href="/css/tokens/motion.css">
-<link rel="stylesheet" href="<?= WA ?>assets/arcana.css?v=4">
+<link rel="stylesheet" href="<?= WA ?>assets/arcana.css?v=5">
 </head>
 <body>
 <?= wa_sky() ?>
@@ -43,7 +43,10 @@ function wa_page(string $title, string $body, array $person, string $flash = '',
   </details>
 </header>
 <main id="main">
-<?php if ($flash !== ''): ?><p class="wa-flash<?= $bad ? ' wa-flash--bad' : '' ?>" role="<?= $bad ? 'alert' : 'status' ?>"><?= h($flash) ?></p><?php endif; ?>
+<?php // A message after an action arrives on a fresh page and hovers for three seconds. A form's own error stays put, beside the form.
+if ($flash !== '' && ($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST'): ?>
+<div class="wa-poof<?= $bad ? ' wa-poof--bad' : '' ?>" role="<?= $bad ? 'alert' : 'status' ?>"><span class="wa-poof__in" aria-hidden="true"></span><span class="wa-poof__out" aria-hidden="true"></span><p><?= h($flash) ?></p></div>
+<?php elseif ($flash !== ''): ?><p class="wa-flash<?= $bad ? ' wa-flash--bad' : '' ?>" role="<?= $bad ? 'alert' : 'status' ?>"><?= h($flash) ?></p><?php endif; ?>
 <?= $body ?>
 </main>
 <footer class="wa-foot"><p>Signed in as <?= h($person['name']) ?>. <a href="/account/">Account</a> <span aria-hidden="true">·</span> <a href="<?= WA ?>reset">Start the deck over</a></p></footer>
