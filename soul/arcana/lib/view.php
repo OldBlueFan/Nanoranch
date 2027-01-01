@@ -28,16 +28,19 @@ function wa_page(string $title, string $body, array $person, string $flash = '',
 <link rel="stylesheet" href="/css/tokens/fonts.css"><link rel="stylesheet" href="/css/tokens/colors.css">
 <link rel="stylesheet" href="/css/tokens/typography.css"><link rel="stylesheet" href="/css/tokens/spacing.css">
 <link rel="stylesheet" href="/css/tokens/motion.css">
-<link rel="stylesheet" href="<?= WA ?>assets/arcana.css?v=2">
+<link rel="stylesheet" href="<?= WA ?>assets/arcana.css?v=3">
 </head>
 <body>
 <?= wa_sky() ?>
 <a class="wa-skip" href="#main">Skip to the cards</a>
 <header class="wa-top">
   <a class="wa-mark" href="/" aria-label="nanoranch home">nano<span>};{</span>ranch</a>
-  <nav aria-label="Weird Arcana">
-    <a href="<?= WA ?>">Draw</a><a href="<?= WA ?>deck">The deck</a><a href="<?= WA ?>played">Played</a><a href="<?= WA ?>add">Add a card</a>
-  </nav>
+<?php $links = '<a href="' . WA . '">Draw</a><a href="' . WA . 'deck">The deck</a><a href="' . WA . 'played">Played</a><a href="' . WA . 'add">Add a card</a>'; ?>
+  <nav class="wa-nav" aria-label="Weird Arcana"><?= $links ?></nav>
+  <details class="wa-menu">
+    <summary aria-label="Menu"><span class="wa-bars" aria-hidden="true"><i></i><i></i><i></i></span></summary>
+    <nav aria-label="Weird Arcana"><?= $links ?></nav>
+  </details>
 </header>
 <main id="main">
 <?php if ($flash !== ''): ?><p class="wa-flash<?= $bad ? ' wa-flash--bad' : '' ?>" role="<?= $bad ? 'alert' : 'status' ?>"><?= h($flash) ?></p><?php endif; ?>
