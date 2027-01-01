@@ -22,3 +22,4 @@ Append-only. What reached the live site, and notable operational events.
 | 2027-01-01 | Weird Arcana on phones: the top links fold into a tap menu; the star field is thinner and dimmer | `5697ac0` | The menu is a `<details>` element, so still no scripts |
 | 2027-01-01 | Weird Arcana: less space between the top links and the title; cards about a third smaller on phones | `46ec50e` | |
 | 2027-01-01 | Weird Arcana: the message after an action hovers over the page in a flash of light and leaves after three seconds | pending | CSS only. A form's own error still stays beside the form. With reduced motion the message stays in the page and does not leave |
+| 2027-01-01 | Home page cards: round pictures, LEARN MORE or GO THERE per card, and the method for managing cards by chat (`11-content-by-chat.md`). Built on branch `claude/home-cards-chat` | pending | Not live until merged to `main`. Four cards set to GO THERE |

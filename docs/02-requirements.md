@@ -1,6 +1,6 @@
 # 2. Requirements
 
-Last reviewed: December 31, 2026.
+Last reviewed: January 1, 2027.
 
 What the owner asked for, in his words where possible, and where each item
 stands. Sources: the owner's "Build Kitchen" brief of December 25, 2026 (kept
@@ -69,6 +69,19 @@ are listed in `06-testing-and-release.md`.
 | W10 | A card can carry a last day and the weekdays its place is closed, and the deck respects both | Built. The builder's suggestion, accepted by the owner |
 | W12 | A reset, with a confirmation, so the deck can be demonstrated more than once | Built January 1, 2027. Keeps every card; clears the table, pledges, rests and played pile |
 | W11 | The cards themselves never enter the public repository | Built: they live in `arcana.sqlite` on the host |
+
+## Home page cards
+
+Asked for by the owner on January 1, 2027. "Built" means built and checked by
+the builder in a browser at phone and desktop widths.
+
+| ID | Requirement | Status |
+|---|---|---|
+| H1 | Add, change and remove cards in a conversation with an assistant, by pasting text or pictures or by describing what is wanted, instead of form entry | Built: the method is `11-content-by-chat.md`. Not yet used for a real card |
+| H2 | Every card shows a round crop of a picture the owner supplies | Built. Ten of eleven cards have no picture yet and show a round placeholder |
+| H3 | Each card's button is either LEARN MORE (opens the card) or GO THERE (goes straight to the destination) | Built. Travel, MaxMalloy.com, Boston Begins and Kitchen are set to GO THERE |
+| H4 | A GO THERE card has no panel of its own | Built: no photos, text or message form |
+| H5 | The editor at `/admin/` stays as a fallback for manual editing | Built: it has the two new fields |
 
 ## Sign-in and access
 

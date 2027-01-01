@@ -324,22 +324,39 @@
         return '';
     }
 
+    /* A "go" card is a doorway: its footer is a plain link to link.href and it
+       has no chapter. Without a usable address it falls back to Learn more. */
+    function goHref(c) {
+        return c && c.action === 'go' && c.link ? safeUrl(c.link.href) : '';
+    }
+
+    /* Where the round crop is centred, e.g. "50% 30%" (across, down) */
+    function focusStyle(c) {
+        var f = String(c.focus || '').trim();
+        return /^\d{1,3}% \d{1,3}%$/.test(f) ? ' style="object-position:' + f + '"' : '';
+    }
+
     function cardHTML(c, i) {
         var thumb = thumbFor(c);
+        var go = goHref(c);
+        var foot = go
+            ? linkHTML(go, '<span class="card-expand-text">Go there</span>' +
+                (isExternal(go) ? '' : '<span class="sr-only">: ' + esc(c.title) + '</span>'), 'Go there: ' + c.title, 'card-expand card-go')
+            : '<button type="button" class="card-expand" aria-expanded="false" aria-controls="ch-' + esc(c.id) + '">' +
+                '<span class="card-expand-text">Learn more</span><span class="sr-only"> about ' + esc(c.title) + '</span></button>' +
+              '<div class="card-chapter" id="ch-' + esc(c.id) + '" hidden></div>';
         return '<article class="card nr-glass" id="c-' + esc(c.id) + '" data-id="' + esc(c.id) + '"' +
                 ' style="animation-delay:' + (0.15 + i * 0.13).toFixed(2) + 's">' +
             /* The title names the card, so the thumbnail is decorative */
             '<div class="card-img" aria-hidden="true">' +
-                (thumb ? '<img src="' + esc(thumb) + '" alt="" loading="lazy" decoding="async">' : '<span class="card-ph"></span>') +
+                (thumb ? '<img src="' + esc(thumb) + '" alt=""' + focusStyle(c) + ' loading="lazy" decoding="async">' : '<span class="card-ph"></span>') +
             '</div>' +
             '<div class="card-body">' +
                 '<span class="card-hairline" aria-hidden="true"></span>' +
                 '<h3 class="card-title">' + esc(c.title) + '</h3>' +
                 (c.status ? '<p class="card-status">' + esc(c.status) + '</p>' : '') +
             '</div>' +
-            '<button type="button" class="card-expand" aria-expanded="false" aria-controls="ch-' + esc(c.id) + '">' +
-                '<span class="card-expand-text">Learn more</span><span class="sr-only"> about ' + esc(c.title) + '</span></button>' +
-            '<div class="card-chapter" id="ch-' + esc(c.id) + '" hidden></div>' +
+            foot +
         '</article>';
     }
 
@@ -525,7 +542,8 @@
 
     /* Open cards live in the URL (#soil/<id>) so Back closes them and blocks are linkable */
     function openCard(id, push) {
-        if (!findCard(id)) return;
+        var found = findCard(id);
+        if (!found || goHref(found)) return;   /* a go card has nothing to open */
         if (openId && openId !== id) setOpen(openId, false);
         openId = id;
         setOpen(id, true);
@@ -701,7 +719,7 @@
         var t = e.target.closest('button');
         if (!t) return;
         var card = t.closest('.card');
-        if (t.classList.contains('card-expand')) {
+        if (t.classList.contains('card-expand') && !t.classList.contains('card-go')) {
             if (openId === card.dataset.id) closeCard(true);
             else openCard(card.dataset.id, true);
         } else if (t.dataset.step) {

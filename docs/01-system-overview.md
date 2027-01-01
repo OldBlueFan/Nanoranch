@@ -1,6 +1,6 @@
 # 1. System overview
 
-Last reviewed: December 31, 2026. Facts here were checked against the
+Last reviewed: January 1, 2027. Facts here were checked against the
 repository and the host on December 25 and 26, 2026 unless marked unverified.
 
 ## What nanoranch.org is made of
@@ -8,7 +8,7 @@ repository and the host on December 25 and 26, 2026 unless marked unverified.
 | Address | What it is | Who can see it | Code |
 |---|---|---|---|
 | `/` | Home page: soil, space and soul sections with content cards | Everyone | `index.html`, `js/main.js`, `css/`, `content/*.json` |
-| `/admin/` | Content editor (Sveltia CMS) for the home page cards | Anyone can load it; only a GitHub token with write access can save | `admin/` |
+| `/admin/` | Content editor (Sveltia CMS) for the home page cards. A fallback since January 1, 2027: cards are normally managed by chat, see `11-content-by-chat.md` | Anyone can load it; only a GitHub token with write access can save | `admin/` |
 | `/api/message.php` | "Message me about this" form on cards. Emails the owner and sends a phone alert | Everyone, with spam protection | `api/` |
 | `/account/` | The one sign-in for every private area | Everyone can load it; only listed people get in | `account/`, `lib/auth.php` |
 | `/account/people.php` | Who can open what | Admins only, with a recent code | `account/people.php` |

@@ -1,7 +1,7 @@
 # nanoranch handbook
 
 Everything a person or an AI assistant needs to run, test, extend, hand over
-or shut down the digital side of nanoranch. Last reviewed: December 31, 2026.
+or shut down the digital side of nanoranch. Last reviewed: January 1, 2027.
 
 **This folder is the source of truth.** A copy is kept in the owner's Claude
 project ("nanoranch", under `handbook/`). If the two differ, this folder wins.
@@ -30,6 +30,7 @@ project ("nanoranch", under `handbook/`). If the two differ, this folder wins.
 | `08-risks-and-backlog.md` | Open risks, open actions, and work not yet done |
 | `09-changelog.md` | What went live, and when |
 | `10-pick-up-here.md` | Next steps for administration and security, and the plan for security sweeps |
+| `11-content-by-chat.md` | How home page cards are added, changed and removed in a conversation with an assistant |
 
 ## What is deliberately not in here
 

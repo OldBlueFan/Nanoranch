@@ -1,6 +1,6 @@
 # 6. Testing and release
 
-Last reviewed: December 31, 2026.
+Last reviewed: January 1, 2027.
 
 Two kinds of checking. **QA** is what the builder does before a change goes
 live: automated suites and inspection. **UAT** is the owner, or whoever
@@ -35,7 +35,7 @@ delivery or email also needs new checks for what it adds.
 | PHP 8.2 on the host (tests ran on 8.3) | Live checks |
 | Real delivery through Proton | `mail-tool.php test` on the host |
 | Real phones, iPads, printers | UAT |
-| The home page, content editor and Earth & Cosmos | No automated tests exist for these |
+| The home page, content editor and Earth & Cosmos | No automated tests exist for these. The January 1, 2027 card change was checked by the builder in a browser at phone and desktop widths: both button kinds, deep links, Esc, and the round crop. Not checked: the real fonts, a real phone, and the two new fields inside the editor |
 | Weird Arcana's look, and its card turn on a real phone | UAT. The builder checked screenshots at phone and desktop widths only |
 | The importer on the real archive | Its own validation report, read before each upload |
 

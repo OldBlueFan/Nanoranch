@@ -76,7 +76,13 @@ singletons:
             label: Card thumbnail
             widget: image
             required: false
-            hint: Optional. If empty, the first photo below is used.
+            hint: Optional. If empty, the first photo below is used. Shown as a circle, so a square photo works best.
+          - name: focus
+            label: Centre of the round crop
+            widget: string
+            required: false
+            pattern: ['^\d{1,3}% \d{1,3}%$', 'Two percentages, across then down, e.g. 50% 30%']
+            hint: "Optional. Where the circle is centred: across then down, e.g. 50% 30%. Empty = the middle."
           - name: media
             label: Photos and video
             label_singular: item
@@ -118,6 +124,15 @@ singletons:
             buttons: [bold, italic, link, heading-three, heading-four, quote, bulleted-list, numbered-list]
             editor_components: []
             hint: "If empty, the card says “In development — check back.”"
+          - name: action
+            label: Card button
+            widget: select
+            required: false
+            default: learn
+            options:
+              - { label: "Learn more (opens the card)", value: learn }
+              - { label: "Go there (goes straight to the link below)", value: go }
+            hint: "Go there needs a Link below, and the card then has no photos, text or message form of its own."
           - name: link
             label: Button link
             widget: object

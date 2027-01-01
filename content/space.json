@@ -8,6 +8,7 @@
       "thumbnail": "",
       "media": [],
       "body": "",
+      "action": "go",
       "link": {
         "label": "Visit Boston Begins",
         "href": "/space/boston/"
@@ -20,6 +21,7 @@
       "thumbnail": "",
       "media": [],
       "body": "",
+      "action": "go",
       "link": {
         "label": "Visit Kitchen",
         "href": "/space/kitchen"

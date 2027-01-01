@@ -1,6 +1,6 @@
 # 5. Operations
 
-Last reviewed: December 31, 2026.
+Last reviewed: January 1, 2027.
 
 How to do each routine job. Commands marked **Mac** run in Terminal on the
 owner's Mac; **host** means on DreamHost, reached with
@@ -109,8 +109,12 @@ it passes through that check.
 
 ## Home page content
 
-Edit cards at `nanoranch.org/admin/`, signed in with a GitHub token; see
-`admin/README.md`. Saving publishes.
+Cards are normally added, changed and removed in a conversation with an AI
+assistant that can push to the repository: see `11-content-by-chat.md`. The
+owner's "yes, publish" is the approval.
+
+Without an assistant, edit cards at `nanoranch.org/admin/`, signed in with a
+GitHub token; see `admin/README.md`. Saving publishes.
 
 ## Calendar
 

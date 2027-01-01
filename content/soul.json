@@ -26,6 +26,7 @@
       "thumbnail": "",
       "media": [],
       "body": "",
+      "action": "go",
       "link": {
         "label": "Visit Travel",
         "href": "/soul/travel/"
@@ -38,6 +39,7 @@
       "thumbnail": "",
       "media": [],
       "body": "My hybrid professional online presence that explores the philosophy I work to bring to my work",
+      "action": "go",
       "link": {
         "label": "Visit Now",
         "href": "https://maxmalloy.com"
