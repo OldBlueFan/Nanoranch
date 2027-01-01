@@ -1,6 +1,6 @@
 # 8. Risks, open actions and backlog
 
-Last reviewed: December 27, 2026.
+Last reviewed: December 31, 2026.
 
 ## Risk register
 
@@ -47,6 +47,12 @@ For the order to do these in, see `10-pick-up-here.md`.
 ## Backlog
 
 Not scheduled. Order within each group is a suggestion.
+
+**Weird Arcana**
+- Include `arcana.sqlite` in automated backups when they exist (R1)
+- More Major pictures as Majors are added
+- A way to plan a spread for a named day, so closed days are judged for that day and not today
+- A spread that turns up a Major gives only the Major; revisit if that disappoints
 
 **Kitchen** (requirement numbers from `02-requirements.md`)
 - Add a recipe from a phone (K14)

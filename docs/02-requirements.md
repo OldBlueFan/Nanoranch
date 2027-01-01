@@ -1,6 +1,6 @@
 # 2. Requirements
 
-Last reviewed: December 27, 2026.
+Last reviewed: December 31, 2026.
 
 What the owner asked for, in his words where possible, and where each item
 stands. Sources: the owner's "Build Kitchen" brief of December 25, 2026 (kept
@@ -47,6 +47,25 @@ Status: **Done** (live and checked), **Partly**, **Not started**.
 | K21 | Family cookbook as a printable PDF | Not started |
 | K22 | Check the owner's named test recipes (carnitas, Sedona lime bowl, vanilla buttercream, pumpkin cookies, brownies, the chocolate chip cookies marked "USE THIS ONE") | Not started |
 | K23 | Confirm all 55 gallery entries are still live on Lori's public site | Not started |
+
+## Weird Arcana
+
+Asked for by the owner on December 31, 2026, by voice. Built on branch
+`claude/soul-arcana`; not live until the owner merges it.
+
+| ID | Requirement | Status |
+|---|---|---|
+| W1 | A private place to keep things to do around Austin, presented as tarot cards, behind the shared sign-in, for the owner and one other person | Built, not yet live |
+| W2 | Cards are drawn from the deck, not browsed by category; the draw decides what happens | Built |
+| W3 | Three suits for everyday draws (food, fun, home) and a small stack of Majors for the big things, shuffled in at low odds | Built. Odds are 1 in 12, the builder's choice |
+| W4 | Two ways to draw: one card for a short time together, a spread of three (one per suit) for a whole day | Built |
+| W5 | One redraw per draw, never on a Major; the card passed on stays in the deck | Built |
+| W6 | After a card is done it is retired, or marked back in the deck and returns after about 8 weeks | Built |
+| W7 | A played pile with the date each card was done | Built |
+| W8 | Either person can add a card on the site; the first list is pasted in once | Built |
+| W9 | Keep the nanoranch look; line pictures per suit (a bass, a staff, a small ranch house) and per Major | Built. Pictures are the builder's own drawings of ordinary objects |
+| W10 | A card can carry a last day and the weekdays its place is closed, and the deck respects both | Built. The builder's suggestion, accepted by the owner |
+| W11 | The cards themselves never enter the public repository | Built: they live in `arcana.sqlite` on the host |
 
 ## Sign-in and access
 

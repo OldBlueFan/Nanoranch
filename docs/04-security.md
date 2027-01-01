@@ -1,6 +1,6 @@
 # 4. Security
 
-Last reviewed: December 27, 2026.
+Last reviewed: December 31, 2026.
 
 No secret values appear in this file. It records what protects what, where
 secrets are kept, and what risks were accepted knowingly.
@@ -73,6 +73,18 @@ minutes. Members should be told.
 - Voice recordings are hidden from everyone except stewards until reviewed.
 - Vault pages tell search engines not to index them and tell browsers not to
   cache them.
+
+## Weird Arcana
+
+- Every address under `/soul/arcana/` is answered by one file that asks the
+  shared sign-in first. Only its stylesheet is served directly.
+- The cards, draws and played pile are in `~/nanoranch-private/arcana.sqlite`,
+  outside the web folder and the repository. Anyone granted the area can add,
+  change and remove cards; there is one role.
+- Every form carries the session token and is refused from another site.
+  Pages send a content policy that allows no scripts, and tell browsers and
+  search engines not to cache or index them.
+- The area's name appears in this public repository. Its contents do not.
 
 ## Where secrets live
 

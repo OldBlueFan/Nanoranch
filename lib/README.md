@@ -23,7 +23,7 @@ Nothing in this folder is an address (`.htaccess` denies it).
 
 3. Every file in the area must pass through that check. A static file beside
    the PHP is public. Copy the `.htaccess` in `space/boston/`, which routes
-   every request through `index.php`.
+   every request through `index.php`. `soul/arcana/` is the smallest example.
 
 Forms in an area should print `nr_csrf()` in a hidden `csrf` field and check
 `nr_post_ok(true)`. For sensitive actions, require `nr_confirmed()` too.

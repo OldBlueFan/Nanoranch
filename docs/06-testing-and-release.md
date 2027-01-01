@@ -1,6 +1,6 @@
 # 6. Testing and release
 
-Last reviewed: December 27, 2026.
+Last reviewed: December 31, 2026.
 
 Two kinds of checking. **QA** is what the builder does before a change goes
 live: automated suites and inspection. **UAT** is the owner, or whoever
@@ -16,11 +16,13 @@ machine with PHP, Python 3 with Pillow, curl and openssl.
 |---|---|---|
 | `space/kitchen-app/tests/run.sh` | 55 | Addresses and redirects; what a visitor can and cannot reach; the earlier Kitchen sign-in; search; favorites; steward export; escaping of hostile content; behaviour with no data |
 | `lib/tests/run.sh` | 21 | The mailer against a stand-in mail server: encryption, sign-in, message format, header injection, every failure mode, the setup tool, the message form, Boston's code email |
+| `soul/arcana/tests/run.sh` | 47 | Weird Arcana: who gets in; form protection; adding, editing, pasting and removing cards; escaping; every deck rule (spread, redraw, done, rest, closed days, last day, Majors, pledging) | 
 | `lib/tests/auth.sh` | 48 | The shared sign-in: bringing people over, visitors, code rules, cross-area access, the People page, immediate withdrawal, fresh-code checks, expiry, lockout recovery, the undo switch |
 
-All 124 passed on December 26, 2026, on PHP 8.3.
+All 124 passed on December 26, 2026, on PHP 8.3. With Weird Arcana's suite
+added, all 171 passed on December 31, 2026, on PHP 8.3.
 
-**A change is not ready until all three pass.** A change to sign-in, file
+**A change is not ready until all four pass.** A change to sign-in, file
 delivery or email also needs new checks for what it adds.
 
 ## What automation does not cover
@@ -32,11 +34,12 @@ delivery or email also needs new checks for what it adds.
 | Real delivery through Proton | `mail-tool.php test` on the host |
 | Real phones, iPads, printers | UAT |
 | The home page, content editor and Earth & Cosmos | No automated tests exist for these |
+| Weird Arcana's look, and its card turn on a real phone | UAT. The builder checked screenshots at phone and desktop widths only |
 | The importer on the real archive | Its own validation report, read before each upload |
 
 ## Before a release (QA)
 
-1. All three suites pass.
+1. All four suites pass.
 2. Nothing private is staged: `git status` and `git diff --stat` show only
    intended files.
 3. The builder states what was verified and what was not.
@@ -50,6 +53,8 @@ delivery or email also needs new checks for what it adds.
 3. `/account/` shows the sign-in form; a code arrives without a warning.
 4. A private page asks a signed-out visitor to sign in.
 5. `/lib/README.md` and `/docs/README.md` are refused.
+6. Signed out, `/soul/arcana/` and `/soul/arcana/lib/deck.php` both send the
+   visitor to sign in or refuse; neither shows a page.
 
 ## UAT record
 
@@ -71,6 +76,7 @@ public gallery lists 55 recipes.
 | Send a message through a home-page card's message form | Its email path changed on December 26 and has not been tried live |
 | People page: change, sign out, remove, invite | Tested automatically. The owner has added two people for real |
 | Open Boston Begins after signing in at `/account/` | First real use under the shared sign-in |
+| Weird Arcana, first use: grant the area, paste the first list, draw one and a spread on a phone, pass on a card, mark one done | New on December 31; its rewrite rules have never run on the real web server |
 | Kitchen on an iPad: cooking mode at arm's length, screen staying awake | A stated requirement (K8) |
 | Kitchen on a phone: browse, search, original viewer | |
 | Print a recipe | Requirement K9 |

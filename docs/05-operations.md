@@ -1,6 +1,6 @@
 # 5. Operations
 
-Last reviewed: December 27, 2026.
+Last reviewed: December 31, 2026.
 
 How to do each routine job. Commands marked **Mac** run in Terminal on the
 owner's Mac; **host** means on DreamHost, reached with
@@ -66,6 +66,14 @@ The archive on the Mac is the master and is never changed. To rebuild the
 catalogue and previews after the importer changes, and upload them, follow
 `space/kitchen-app/README.md`. Read `dry-run-report.json` before uploading.
 
+## Weird Arcana
+
+Grant the area on the People page. Cards are added at `/soul/arcana/add`;
+"Add several at once" takes a prepared list (JSON) and skips cards already in
+the deck. The rules are constants at the top of `soul/arcana/lib/deck.php`:
+rest period, Major odds, how close to its last day a card is favoured. See
+`soul/arcana/README.md`.
+
 ## Backups
 
 **Current state: manual, and incomplete. See risk R1.**
@@ -75,6 +83,7 @@ catalogue and previews after the importer changes, and upload them, follow
 | Recipe archive | Mac (master and five ZIPs); host (originals and ZIPs). Stewards can download the ZIPs |
 | Catalogue and previews | Mac and host; can be rebuilt from the archive |
 | People, access and favorites | Host; manual copies on the Mac |
+| Weird Arcana's cards and played pile | Host only, until the line below is run |
 | Code | GitHub and every clone |
 
 Until automated backups exist, pull the host-only data to the Mac after any
@@ -84,9 +93,11 @@ change to people, and at least monthly:
 D=~/Sites/nanoranch-private/host-backup/$(date +%F); mkdir -p "$D"
 rsync -av malloy@pdx1-shared-a2-06.dreamhost.com:nanoranch-private/auth.sqlite "$D/"
 rsync -av malloy@pdx1-shared-a2-06.dreamhost.com:kitchen-private/app.sqlite "$D/" || true
+rsync -av malloy@pdx1-shared-a2-06.dreamhost.com:nanoranch-private/arcana.sqlite "$D/" || true
 ```
 
-The second line fails harmlessly until someone has saved a favorite. To
+The second line fails harmlessly until someone has saved a favorite, and the
+third until Weird Arcana has been opened once. To
 restore, copy a file back to the same place on the host. Never keep backups
 on DreamHost itself: its policy forbids using the account for backup storage.
 

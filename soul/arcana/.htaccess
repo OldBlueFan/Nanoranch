@@ -1,0 +1,21 @@
+# Weird Arcana — everything is answered by index.php, which asks the shared
+# sign-in before it says anything. Only the stylesheet in /assets is served
+# directly; it holds no card.
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    RewriteRule ^(lib|tests)(/|$) - [F,L]
+    RewriteRule ^assets/ - [L]
+
+    RewriteCond %{REQUEST_URI} !index\.php$
+    RewriteRule ^(.*)$ index.php?path=$1 [QSA,L]
+</IfModule>
+
+# If rewriting is ever unavailable, still refuse everything but the entry point and the stylesheet.
+<FilesMatch "\.(md|json|sqlite|sh)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+</FilesMatch>

@@ -1,7 +1,7 @@
 # nanoranch handbook
 
 Everything a person or an AI assistant needs to run, test, extend, hand over
-or shut down the digital side of nanoranch. Last reviewed: December 27, 2026.
+or shut down the digital side of nanoranch. Last reviewed: December 31, 2026.
 
 **This folder is the source of truth.** A copy is kept in the owner's Claude
 project ("nanoranch", under `handbook/`). If the two differ, this folder wins.

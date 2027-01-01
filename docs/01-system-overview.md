@@ -1,6 +1,6 @@
 # 1. System overview
 
-Last reviewed: December 26, 2026. Facts here were checked against the
+Last reviewed: December 31, 2026. Facts here were checked against the
 repository and the host on December 25 and 26, 2026 unless marked unverified.
 
 ## What nanoranch.org is made of
@@ -15,6 +15,7 @@ repository and the host on December 25 and 26, 2026 unless marked unverified.
 | `/space/kitchen` | Kitchen: Lori's Gallery (55 public recipes) and the Vault (the family collection) | Gallery: everyone. Vault: people granted Kitchen | `space/kitchen-app/` |
 | `/space/boston/` | Boston Begins: a private family travel guide | People granted Boston Begins | `space/boston/` |
 | `/soul/travel/` | Earth & Cosmos: a public travel microsite | Everyone | `soul/travel/` |
+| `/soul/arcana/` | Weird Arcana: a private deck of things to do, drawn like tarot | People granted Weird Arcana | `soul/arcana/` |
 
 Also in the repository, and therefore reachable as files on the site, but not
 linked from anywhere: `seed/` (the Seed app's source), `hero-spike/` (an
@@ -52,7 +53,7 @@ added a recurring cost.
 
 | Folder | Holds |
 |---|---|
-| `~/nanoranch-private/` | `auth.sqlite` (people, access, sign-in sessions, activity log), `mail.php` (the Proton token), `messages.php` (message-form secrets), rate-limit counters |
+| `~/nanoranch-private/` | `auth.sqlite` (people, access, sign-in sessions, activity log), `mail.php` (the Proton token), `messages.php` (message-form secrets), rate-limit counters, `arcana.sqlite` (Weird Arcana's cards, draws and played pile, created on first visit) |
 | `~/kitchen-private/` | `archive.sqlite` (the recipe catalogue, read-only), `media/` (previews with photo metadata removed), `archive/` (original files), `export/` (five volume ZIPs for stewards), `app.sqlite` (favorites, created on first use), plus `config.php`, `codes/` and `secret.key` from the earlier sign-in |
 
 **On the host, inside the web folder**
