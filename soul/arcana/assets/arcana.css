@@ -231,6 +231,10 @@ summary { cursor: pointer; color: var(--text-dim); min-height: var(--hit-min); p
 .wa-row__note { color: var(--text-soft); }
 .wa-row__date { color: var(--text-dim); }
 .wa-row--out .wa-row__title { color: var(--text-soft); }
+.wa-after { margin: 44px 0 0; }
+.wa-cta { display: inline-flex; align-items: center; min-height: var(--hit-min); padding: 10px 26px; border-radius: var(--radius-control); text-decoration: none;
+  font: var(--caps-weight) 12px/1.4 var(--font-caps); letter-spacing: .16em; text-transform: uppercase; background: rgb(240, 200, 120); color: var(--sky-1); border: 1px solid rgb(240, 200, 120); }
+.wa-cta:hover { background: #fff; border-color: #fff; color: var(--sky-1); }
 .wa-editcard { margin: 0 0 34px; }
 
 /* Phones: cards about a third smaller, so a whole card and its buttons fit on one screen. */

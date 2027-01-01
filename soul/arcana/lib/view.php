@@ -28,7 +28,7 @@ function wa_page(string $title, string $body, array $person, string $flash = '',
 <link rel="stylesheet" href="/css/tokens/fonts.css"><link rel="stylesheet" href="/css/tokens/colors.css">
 <link rel="stylesheet" href="/css/tokens/typography.css"><link rel="stylesheet" href="/css/tokens/spacing.css">
 <link rel="stylesheet" href="/css/tokens/motion.css">
-<link rel="stylesheet" href="<?= WA ?>assets/arcana.css?v=5">
+<link rel="stylesheet" href="<?= WA ?>assets/arcana.css?v=6">
 </head>
 <body>
 <?= wa_sky() ?>
@@ -191,7 +191,7 @@ function wa_deck(array $cards): string
         }
         $html .= '</ul></section>';
     }
-    return $html;
+    return $html . '<p class="wa-center wa-after"><a class="wa-cta" href="' . WA . 'add">Add a card</a></p>';
 }
 
 function wa_played(array $plays): string

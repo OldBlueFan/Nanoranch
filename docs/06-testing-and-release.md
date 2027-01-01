@@ -16,7 +16,7 @@ machine with PHP, Python 3 with Pillow, curl and openssl.
 |---|---|---|
 | `space/kitchen-app/tests/run.sh` | 56 | Addresses and redirects; what a visitor can and cannot reach; the earlier Kitchen sign-in; search; favorites; steward export; escaping of hostile content; behaviour with no data |
 | `lib/tests/run.sh` | 21 | The mailer against a stand-in mail server: encryption, sign-in, message format, header injection, every failure mode, the setup tool, the message form, Boston's code email |
-| `soul/arcana/tests/run.sh` | 49 | Weird Arcana: who gets in; form protection; adding, editing, pasting and removing cards; escaping; every deck rule (spread, redraw, done, rest, closed days, last day, Majors, pledging, starting over) | 
+| `soul/arcana/tests/run.sh` | 50 | Weird Arcana: who gets in; form protection; adding, editing, pasting and removing cards; escaping; every deck rule (spread, redraw, done, rest, closed days, last day, Majors, pledging, starting over) | 
 | `lib/tests/auth.sh` | 49 | The shared sign-in: bringing people over, visitors, code rules, cross-area access, the People page, immediate withdrawal, fresh-code checks, expiry, lockout recovery, the undo switch |
 
 All 124 passed on December 26, 2026, on PHP 8.3. With Weird Arcana's suite

@@ -54,4 +54,4 @@ NANORANCH_PRIVATE=/tmp/private php -S localhost:8931 lib/dev-router.php
 The sign-in code is printed to the server's console. `ARCANA_MAJOR_ODDS=1`
 makes every draw a Major, `0` none.
 
-`soul/arcana/tests/run.sh` runs 49 checks with invented people and cards.
+`soul/arcana/tests/run.sh` runs 50 checks with invented people and cards.
