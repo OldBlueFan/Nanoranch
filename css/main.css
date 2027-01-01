@@ -495,16 +495,24 @@ textarea.msg-input { resize: vertical; min-height: 110px; }
     }
     .section-layer[data-mode="space"] .section-intro { margin-top: 0; padding-top: 22vh; }
 
+    /* Cards sit two to a row on a phone, so a section with several reads as
+       several. An opened card takes the full width. */
     .cards-row {
         margin-top: 0;
-        flex-direction: column; align-items: stretch;
-        gap: var(--gap-cards-mobile); padding: 28px 20px 10vh;
+        flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: stretch;
+        gap: 14px; padding: 28px 16px 10vh;
     }
     /* Extra bottom room in SOIL so the settled comma stays visible */
     .section-layer[data-mode="soil"] .cards-row { padding-bottom: 24vh; }
 
-    .card { width: 100%; }
-    .card.is-open { flex-basis: auto; }
+    .card { width: calc(50% - 7px); }
+    .card.is-open { width: 100%; flex-basis: 100%; }
+    .card:not(.is-open) .card-img { width: 70%; margin-top: 16px; }
+    .card:not(.is-open) .card-body { padding: 12px 10px 12px; }
+    .card:not(.is-open) .card-hairline { margin-bottom: 10px; }
+    .card:not(.is-open) .card-title { font-size: 16px; }
+    .card:not(.is-open) .card-status { font-size: 13px; }
+    .card:not(.is-open) .card-expand { letter-spacing: .24em; text-indent: .24em; padding: 12px 4px; }
     .card-chapter { padding: 20px 14px 24px; }
     .filmstrip-item { width: 88%; }   /* a peek of the next photo says "swipe" */
 }

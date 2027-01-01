@@ -110,5 +110,5 @@ curl -s https://nanoranch.org/ | grep 'og:title'   # should match the just-deplo
 - `index.html` loads `css/main.css?v=…` and `js/main.js?v=…`. Change the `v` value (the date) whenever either file changes, or phones keep showing the old one with the new page.
 - No external JS dependencies — vanilla JS, no framework, single IIFE in `js/main.js`.
 - Prefer updating existing tokens over adding new variables.
-- Responsive breakpoint is 700px (`--breakpoint-narrow`): section views become a scrollable column, cards stack full-width, the flown mark element drops behind content (`z-index` 15 < section layer 20).
+- Responsive breakpoint is 700px (`--breakpoint-narrow`): section views become a scrollable column, cards sit two to a row (an opened card takes the full width), the flown mark element drops behind content (`z-index` 15 < section layer 20).
 - Local preview: `.claude/launch.json` serves the repo on :8917 (`site`) and the design handoff bundle on :8918 (`handoff-reference`).
