@@ -38,7 +38,7 @@ ok "code folder is not an address" '[ "$(code "$U/space/kitchen-app/index.php")"
 # Visitor
 H=$(curl -s "$K")
 ok "landing shows the public shelf"  'grep -q "Public Carnitas" <<<"$H" && grep -q "Public Lemonade" <<<"$H"'
-ok "landing carries a link card"     'grep -q "og:image\" content=\"https://nanoranch.org/img/share/kitchen.jpg\"" <<<"$H" && grep -q "og:description\" content=\"Recipes from Lori" <<<"$H"'
+ok "landing carries a link card"     'grep -q "og:image\" content=\"https://nanoranch.org/img/share/kitchen.jpg\"" <<<"$H" && grep -q "og:description\" content=\"Recipe gallery from the home kitchen" <<<"$H"'
 ok "landing hides vault titles"      '! grep -q -e "Secret Vault" -e "Scanned Card" -e "Lemon Bars" <<<"$H"'
 ok "landing has no vault counts"     '! grep -q "of 8" <<<"$H"'
 ok "landing is Light by default"     'grep -q "data-theme=\"light\"" <<<"$H"'

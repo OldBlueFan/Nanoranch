@@ -234,7 +234,7 @@ if ($path === '') {
         . ($group !== '' ? ' AND source_group = ?' : '') . ' ORDER BY gallery_order, title', $group !== '' ? [$group] : []);
     header('Cache-Control: ' . ($me ? 'private, no-cache' : 'public, max-age=300'));
     view_page('Kitchen', view_landing($rows, $groups, $group, favorites($me)), ['canonical' => SITE . BASE, 'landing' => true,
-        'description' => 'Recipes from Lori’s collection: her gallery is open to everyone.']);
+        'description' => 'Recipe gallery from the home kitchen and access to the full library.']);
     exit;
 }
 
