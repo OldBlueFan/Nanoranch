@@ -82,6 +82,7 @@ button:focus-visible {
     letter-spacing: var(--tracking-kicker); text-indent: var(--tracking-kicker);
     text-transform: uppercase; color: var(--text-soft);
     animation: nrFadeUp 1.1s ease .15s both;
+    text-align: center; white-space: nowrap;   /* three words: keep them on one line */
 }
 
 .hero-mark {
@@ -482,6 +483,9 @@ textarea.msg-input { resize: vertical; min-height: 110px; }
 
 /* ── Narrow screens (≤ var(--breakpoint-narrow)): sections become a scrollable column ── */
 @media (max-width: 700px) {
+    /* The kicker's three words fit one line on a phone only with tighter tracking */
+    .hero-kicker { letter-spacing: .36em; text-indent: .36em; font-size: clamp(10px, 3.4vw, 14px); }
+
     /* Flown mark elements drop behind the section layer */
     .fly { z-index: 15; }
 
