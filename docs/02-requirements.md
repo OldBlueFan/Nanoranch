@@ -51,11 +51,13 @@ Status: **Done** (live and checked), **Partly**, **Not started**.
 ## Weird Arcana
 
 Asked for by the owner on December 31, 2026, by voice. Built on branch
-`claude/soul-arcana`; not live until the owner merges it.
+`claude/soul-arcana` and merged to `main` the same evening on the owner's word.
+"Built" below means built and tested by the builder; the owner's own checks
+are listed in `06-testing-and-release.md`.
 
 | ID | Requirement | Status |
 |---|---|---|
-| W1 | A private place to keep things to do around Austin, presented as tarot cards, behind the shared sign-in, for the owner and one other person | Built, not yet live |
+| W1 | A private place to keep things to do around Austin, presented as tarot cards, behind the shared sign-in, for the owner and one other person | Built |
 | W2 | Cards are drawn from the deck, not browsed by category; the draw decides what happens | Built |
 | W3 | Three suits for everyday draws (food, fun, home) and a small stack of Majors for the big things, shuffled in at low odds | Built. Odds are 1 in 12, the builder's choice |
 | W4 | Two ways to draw: one card for a short time together, a spread of three (one per suit) for a whole day | Built |
